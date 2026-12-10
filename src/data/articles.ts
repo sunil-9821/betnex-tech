@@ -48,3 +48,67 @@ export const articles: Article[] = [
     authorSuffix: ' +1',
   },
 ]
+
+export interface MorePost {
+  title: string
+  category: string
+  image: string
+  /** ISO date, e.g. 2026-02-17 */
+  publishDate: string
+}
+
+export const morePosts: MorePost[] = [
+  {
+    category: 'CSS',
+    title: 'Advanced Animation in CSS: Fluid and Natural Patterns',
+    image:
+      'https://assets.aceternity.com/components/team-section-with-light-background.webp',
+    publishDate: '2026-02-17',
+  },
+  {
+    category: 'Backend',
+    title: 'Serverless Functions: Real-World Use-Cases',
+    image: 'https://assets.aceternity.com/components/meeting-illustration.webp',
+    publishDate: '2026-01-21',
+  },
+  {
+    category: 'AI',
+    title: 'Enhancing UX with AI Personalization',
+    image:
+      'https://assets.aceternity.com/components/blog-with-search-magazine.webp',
+    publishDate: '2025-12-11',
+  },
+  {
+    category: 'Performance',
+    title: 'Optimizing Mobile Performance with Modern Tooling',
+    image:
+      'https://assets.aceternity.com/components/logo-cloud-with-swap-animation.webp',
+    publishDate: '2025-11-15',
+  },
+  {
+    category: 'Open Source',
+    title: 'Open Source in 2026: Collaboration at Scale',
+    image: 'https://assets.aceternity.com/components/clouds.webp',
+    publishDate: '2025-10-23',
+  },
+  {
+    category: 'Design',
+    title: 'From Sketch to Production: Figma Plugins You Need',
+    image: 'https://assets.aceternity.com/components/terminal.webp',
+    publishDate: '2025-09-14',
+  },
+  {
+    category: 'Testing',
+    title: 'Zero-Config Testing: Simplify Developer Experience',
+    image:
+      'https://assets.aceternity.com/components/multi-illustration-bento.webp',
+    publishDate: '2025-08-30',
+  },
+  {
+    category: 'DevOps',
+    title: 'Build Once, Deploy Everywhere: Cross-Platform Stacks in 2026',
+    image:
+      'https://assets.aceternity.com/components/simple-login-with-grid-lines.webp',
+    publishDate: '2025-07-18',
+  },
+]

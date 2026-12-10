@@ -1,6 +1,7 @@
 ---
 import BlogCard from "./BlogCard.astro";
-import type { Article } from "../data/articles";
+import MorePostCard from "./MorePostCard.astro";
+import { morePosts, type Article } from "../data/articles";
 
 interface Props {
   articles: Article[];
@@ -37,6 +38,16 @@ const {
       {articles.map((article, i) => (
         <BlogCard article={article} priority={i < 3} />
       ))}
+    </div>
+    <div class="mt-10 md:mt-14">
+      <h3
+        class="mb-4 text-sm font-medium tracking-wider text-neutral-400 uppercase dark:text-neutral-500"
+      >
+        More posts
+      </h3>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {morePosts.map((post) => <MorePostCard post={post} />)}
+      </div>
     </div>
   </div>
 </section>
