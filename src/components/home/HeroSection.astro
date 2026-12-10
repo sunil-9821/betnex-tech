@@ -1,0 +1,58 @@
+---
+import BackgroundCubesGridPerspectiveDemo from "../background-cubes-grid-perspective-demo";
+
+const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
+---
+
+<section
+  class="relative overflow-hidden px-4 pb-24 pt-20 text-center md:pt-28"
+  aria-labelledby="hero-title"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/25 blur-3xl"
+  ></div>
+  <p
+    class="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.17em] text-muted backdrop-blur-xs"
+  >
+    <span class="size-1.5 rounded-full bg-accent"></span> betnex.co
+  </p>
+  <h1
+    id="hero-title"
+    class="mx-auto max-w-4xl text-5xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-6xl md:text-7xl"
+  >
+    Tech stories, written to be <em class="accent">found.</em>
+  </h1>
+  <p class="mx-auto mt-6 max-w-xl text-lg text-muted">
+    Practical guides on Astro, Tailwind and TypeScript. Fast pages, clean
+    markup, zero fluff.
+  </p>
+  <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+    <a
+      href="#latest"
+      class="rounded-full bg-ink px-7 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-85"
+    >
+      Read the blog
+    </a>
+    <a
+      href="#footer-newsletter"
+      class="rounded-full border border-line bg-surface px-7 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+    >
+      Subscribe
+    </a>
+  </div>
+  <ul
+    class="mx-auto mt-12 flex max-w-xl flex-wrap justify-center gap-2"
+    aria-label="Topics"
+  >
+    {
+      topics.map((t) => (
+        <li class="rounded-full border border-line bg-surface/60 px-3.5 py-1 text-xs text-muted">
+          {t}
+        </li>
+      ))
+    }
+  </ul>
+
+    <BackgroundCubesGridPerspectiveDemo client:only="react" />
+</section>
