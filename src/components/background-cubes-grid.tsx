@@ -10,9 +10,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { useAnimationFrame, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-/* -------------------------------------------------------------------------- */
-/* Isometric variant: a flat field of cubes that ripples under the pointer.   */
-/* -------------------------------------------------------------------------- */
+
 
 const SIM_HZ = 120;
 const STEP = 1 / SIM_HZ;
