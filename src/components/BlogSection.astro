@@ -1,28 +1,42 @@
 ---
-import BlogCard from './BlogCard.astro'
-import type { Article } from '../data/articles'
+import BlogCard from "./BlogCard.astro";
+import type { Article } from "../data/articles";
 
 interface Props {
-  articles: Article[]
-  caption?: string
-  heading?: string
+  articles: Article[];
+  caption?: string;
+  heading?: string;
 }
 
-const { articles, caption = 'Caption', heading = 'Blog Articles' } = Astro.props
+const {
+  articles,
+  caption = "Caption",
+  heading = "Blog Articles",
+} = Astro.props;
 ---
 
-<section class="bg-white px-4 py-12 sm:py-16 md:py-20 dark:bg-black" aria-labelledby="blog-heading">
+<section
+  class="bg-white px-4 py-12 sm:py-16 md:py-20 dark:bg-black"
+  aria-labelledby="blog-heading"
+>
   <div class="mx-auto max-w-7xl">
-    <header class="mb-8 text-center sm:mb-12">
+    <header class="text-center">
       <p class="mb-3 text-xs font-medium tracking-wider text-gray-600 uppercase sm:mb-4 dark:text-gray-400">
         {caption}
       </p>
-      <h2 id="blog-heading" class="text-2xl tracking-tight text-gray-900 sm:text-3xl md:text-5xl dark:text-gray-100">
+      <h2
+        id="blog-heading"
+        class="text-2xl tracking-tight text-gray-900 sm:text-3xl md:text-5xl dark:text-gray-100"
+      >
         {heading}
       </h2>
     </header>
-    <div class="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {articles.map((article, i) => <BlogCard article={article} priority={i < 3} />)}
+    <div
+      class="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-3! md:gap-8!"
+    >
+      {articles.map((article, i) => (
+        <BlogCard article={article} priority={i < 3} />
+      ))}
     </div>
   </div>
 </section>

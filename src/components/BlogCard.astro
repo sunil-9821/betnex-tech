@@ -1,74 +1,69 @@
 ---
-import type { Article } from '../data/articles'
+import type { Article } from "../data/articles";
 
 interface Props {
-  article: Article
-  /** Set true for images above the fold so they load eagerly. */
-  priority?: boolean
+  article: Article;
+  priority?: boolean;
 }
 
-const { article, priority = false } = Astro.props
-const date = new Date(article.publishDate).toLocaleDateString('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-})
+const { article, priority = false } = Astro.props;
+const date = new Date(`${article.publishDate}T00:00:00`).toLocaleDateString(
+  "en-US",
+  {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  },
+);
 ---
 
-<article
-  class="group relative border border-gray-300/50 bg-white/50 backdrop-blur-sm transition-shadow hover:shadow-md dark:border-gray-800/50 dark:bg-gray-950/50"
->
-  <div class="relative mb-4 sm:mb-6">
-    <img
-      src={article.image}
-      alt={article.title}
-      width="1920"
-      height="1080"
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      class="h-64 w-full object-cover sm:h-72 md:h-80"
-    />
-    <p
-      class="absolute top-0 left-0 bg-white px-2 py-0.5 text-[10px] font-medium text-black uppercase sm:px-3 sm:py-1 sm:text-xs dark:bg-gray-950/90 dark:text-gray-200"
-    >
-      #{article.category}
-    </p>
-  </div>
-
-  <div class="px-3 pb-3 sm:px-4 sm:pb-4">
-    <h3 class="mb-2 text-base tracking-tight text-gray-900 sm:text-lg md:text-2xl dark:text-gray-100">
-      {article.title}
-    </h3>
-    <p class="mb-4 text-xs leading-relaxed text-gray-600 sm:mb-6 sm:text-sm dark:text-gray-400">
-      {article.description}
-    </p>
-
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <!-- after:absolute after:inset-0 makes the whole card clickable -->
-      <a
-        href={article.href}
-        aria-label={`Read more: ${article.title}`}
-        class="flex items-center text-xs font-medium text-gray-900 transition-colors after:absolute after:inset-0 hover:text-gray-700 sm:text-sm dark:text-gray-100 dark:hover:text-gray-300"
-      >
-        <span
-          class="relative mr-2 overflow-hidden border border-gray-200 p-2 transition-colors duration-300 ease-in group-hover:bg-black group-hover:text-white sm:p-3 dark:border-gray-800 dark:group-hover:bg-white dark:group-hover:text-black"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="h-3 w-3 translate-x-0 opacity-100 transition-all duration-500 ease-in group-hover:translate-x-8 group-hover:opacity-0 sm:h-4 sm:w-4">
-            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-          </svg>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="absolute top-1/2 -left-5 h-3 w-3 -translate-y-1/2 transition-all duration-500 ease-in-out group-hover:left-2 sm:h-4 sm:w-4 sm:group-hover:left-3">
-            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-          </svg>
-        </span>
-        Read more
-      </a>
-
-      <span class="flex items-center gap-2 text-[10px] text-gray-500 sm:gap-3 sm:text-xs">
-        <time datetime={article.publishDate}>{date}</time>
-        <span class="w-6 border-t border-gray-300 sm:w-16 dark:border-gray-700"></span>
-      </span>
+<article class="rounded-3xl bg-neutral-50 shadow-sm ring-1 shadow-black/10 ring-black/10 dark:bg-neutral-900 dark:ring-white/10">
+  <div class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 shadow-black/5 ring-black/5 dark:bg-neutral-950 dark:ring-white/10">
+    <div class="aspect-6/4 w-full">
+      <img
+        src={article.image}
+        alt={article.title}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        class="h-full w-full rounded-3xl object-cover shadow-sm ring-1 shadow-black/5 ring-black/5"
+      />
     </div>
+    <div class="p-4">
+      <p class="mb-2 inline-flex rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-700 ring-1 ring-black/5 dark:bg-neutral-800 dark:text-neutral-300 dark:ring-white/10">
+        {article.category}
+      </p>
+      <h3 class="text-lg font-medium text-balance text-neutral-800 dark:text-neutral-100">
+        {article.title}
+      </h3>
+      <p class="mt-2 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400">
+        {article.description}
+      </p>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-2 p-4">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <img
+          src={article.avatar}
+          alt=""
+          class="size-5 rounded-full object-cover"
+        />
+        <p class="text-sm font-normal text-neutral-600 dark:text-neutral-400">
+          {article.authorSuffix ? (
+            <>
+              {article.author}
+              <span class="text-neutral-400 dark:text-neutral-500">
+                {article.authorSuffix}
+              </span>
+            </>
+          ) : (
+            article.author
+          )}
+        </p>
+      </div>
+    </div>
+    <p class="shrink-0 text-sm text-neutral-600 transition duration-200 dark:text-neutral-300">
+      <time datetime={article.publishDate}>{date}</time>
+    </p>
   </div>
 </article>

@@ -6,31 +6,45 @@ export interface Article {
   /** ISO date, e.g. 2025-12-22 */
   publishDate: string
   href: string
+  author: string
+  avatar: string
+  authorSuffix?: string
 }
 
 export const articles: Article[] = [
   {
-    category: 'Branding',
-    title: "A Beginner's Guide to Webflow to Development",
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et lacinia mi.',
-    image: 'https://cdn.21st.dev/assets/mirror/b1/b1177c0755f746a3864277b0a089b7c6a89cf374ed1fe36666e4adf5c473cc1e.jpg',
-    publishDate: '2025-12-22',
-    href: '/blog/webflow-to-development',
+    category: 'AI',
+    title: 'Revolutionizing Documentation with GPT-5',
+    description:
+      'Discover how the introduction of GPT-5 enables dynamic, context-aware technical documentation with real-time code samples and instant Q&A for developers.',
+    image: 'https://assets.aceternity.com/components/contact-with-dither-image.webp',
+    publishDate: '2026-06-02',
+    href: '#',
+    author: 'Jules Winnfield',
+    avatar: 'https://assets.aceternity.com/avatars/3.webp',
+    authorSuffix: ' +1',
   },
   {
-    category: 'ArtDirection',
-    title: 'The Ultimate Checklist for SEO Performance',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et lacinia mi.',
-    image: 'https://cdn.21st.dev/assets/mirror/56/56eec2c41db77472758692502d75accb6c923ecec986bce58bafe1fb9f233b4f.jpg',
-    publishDate: '2025-11-11',
-    href: '/blog/seo-performance-checklist',
+    category: 'Design',
+    title: 'Design Trends for Web Apps in 2026',
+    description:
+      'A look at the newest UI patterns that are shaping highly interactive and accessible web applications, with practical implementation examples.',
+    image: 'https://assets.aceternity.com/components/cta-with-centered-text.webp',
+    publishDate: '2026-04-14',
+    href: '#',
+    author: 'Samantha Carter',
+    avatar: 'https://assets.aceternity.com/avatars/5.webp',
   },
   {
-    category: 'DesignSystem',
-    title: 'The Evolution of Design: From Past to Present',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et lacinia mi.',
-    image: 'https://cdn.21st.dev/assets/mirror/c1/c1f7a98c5bf068254308b7dca62217f47a7c852fe792d6e37dbc81f5b262b6e8.jpg',
-    publishDate: '2025-10-09',
-    href: '/blog/evolution-of-design',
+    category: 'Frontend',
+    title: 'Edge Computing: Scaling React at the Edge',
+    description:
+      'Explore practical strategies to optimize and deploy React applications using edge networks, ensuring lightning-fast UX worldwide.',
+    image: 'https://assets.aceternity.com/components/hero-with-chat-input.webp',
+    publishDate: '2026-03-28',
+    href: '#',
+    author: 'Tyler Durden',
+    avatar: 'https://assets.aceternity.com/avatars/1.webp',
+    authorSuffix: ' +1',
   },
 ]
