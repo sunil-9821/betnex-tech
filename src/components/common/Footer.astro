@@ -1,22 +1,8 @@
 ---
-import { Link2, MessageCircle, Camera, Briefcase } from "lucide-astro";
+import { ArrowUpRight, Mail, Send, Phone, Rss, FileCode2 } from "lucide-astro";
+import { SITE, categories } from "../../data/site";
 
 const year = new Date().getFullYear();
-
-const quickLinks = [
-  { href: "/", label: "Home" },
-  { href: "/explore", label: "Explore" },
-  { href: "/flights", label: "Flights" },
-  { href: "/weather", label: "Weather" },
-  { href: "/profile", label: "Profile" },
-];
-
-const socials = [
-  { href: "https://facebook.com", label: "Facebook", icon: Link2 },
-  { href: "https://x.com", label: "Twitter", icon: MessageCircle },
-  { href: "https://instagram.com", label: "Instagram", icon: Camera },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: Briefcase },
-];
 
 const wavePath =
   "M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z";
@@ -24,8 +10,10 @@ const wavePath2 =
   "M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z";
 ---
 
-<footer class="relative mt-24 overflow-hidden bg-linear-to-b from-bg to-accent/10 pt-20">
-  <!-- Animated wave (decorative). Two tiles side by side => seamless loop -->
+<footer
+  class="relative mt-24 overflow-hidden border-t border-line bg-linear-to-b from-bg to-soft/90 pt-20"
+>
+  <!-- Seamless dual animated SVG wave built strictly from theme tokens -->
   <div
     class="pointer-events-none absolute inset-x-0 bottom-0 h-72"
     aria-hidden="true"
@@ -38,8 +26,8 @@ const wavePath2 =
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <path d={wavePath} fill="currentColor" class="text-accent/5" />
-          <path d={wavePath2} fill="currentColor" class="text-accent/10" />
+          <path d={wavePath} fill="currentColor" class="text-accent/8" />
+          <path d={wavePath2} fill="currentColor" class="text-signal/8" />
         </svg>
       ))}
     </div>
@@ -47,98 +35,184 @@ const wavePath2 =
 
   <div class="relative z-10 mx-auto max-w-6xl px-4 md:px-6">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Dispatch Newsletter -->
       <section aria-labelledby="footer-newsletter">
-        <h2 id="footer-newsletter" class="mb-4 text-2xl font-bold">
-          Stay Connected
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-surface px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-accent uppercase ring-1 ring-line">
+          <span class="size-1.5 rounded-full bg-signal"></span>
+          Operator Dispatch
+        </div>
+        <h2 id="footer-newsletter" class="font-display text-2xl font-semibold tracking-tight text-ink">
+          Engineering &amp; GGR Briefs
         </h2>
-        <form action="#" method="post" class="space-y-3">
-          <div class="space-y-1">
-            <label for="footer-email" class="text-sm font-medium">
-              Email
-            </label>
-            <input
-              id="footer-email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="Enter your email"
-              class="h-10 w-full rounded-md border border-line bg-surface/70 px-3 text-sm text-ink backdrop-blur-xs placeholder:text-muted"
-            />
-          </div>
+        <p class="mt-2 text-sm text-muted">
+          Release notes on Casino APIs, Diamond Exchange feeds, and technical SEO for iGaming.
+        </p>
+        <form data-newsletter-form class="mt-4 space-y-2.5">
+          <label for="footer-email" class="sr-only">Work email</label>
+          <input
+            id="footer-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@operator.com"
+            class="h-10 w-full rounded-xl border border-line bg-surface/90 px-3.5 text-sm text-ink backdrop-blur-xs placeholder:text-muted"
+          />
           <button
             type="submit"
-            class="h-10 w-full rounded-md bg-accent px-4 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+            class="h-10 w-full rounded-xl bg-accent px-4 text-sm font-semibold text-surface transition-all hover:opacity-90 active:scale-[0.99]"
           >
-            Subscribe
+            Subscribe to Briefings
           </button>
+          <p
+            data-newsletter-status
+            class="hidden rounded-lg bg-signal/12 px-3 py-1.5 font-mono text-xs text-signal"
+          ></p>
         </form>
       </section>
 
-      <nav aria-labelledby="footer-links">
-        <h2 id="footer-links" class="mb-4 text-lg font-semibold">
-          Quick Links
+      <!-- Editorial Hubs -->
+      <nav aria-labelledby="footer-hubs">
+        <h2 id="footer-hubs" class="mb-4 font-display text-base font-semibold text-ink">
+          Editorial Hubs
         </h2>
-        <ul class="space-y-2 text-sm text-muted">
-          {quickLinks.map((l) => (
+        <ul class="space-y-2.5 text-sm text-muted">
+          <li>
+            <a href="/blog" class="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+              All Insights &amp; Guides
+            </a>
+          </li>
+          <li>
+            <a href="/setup" class="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+              Animated Setup Routes
+            </a>
+          </li>
+          <li>
+            <a href="/compare" class="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+              Platform &amp; GGR Matrix
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+              About Betnex Tech
+            </a>
+          </li>
+          <li>
+            <a href="/contact" class="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+              Request Sandbox Keys
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- SEO Topic Clusters -->
+      <nav aria-labelledby="footer-topics">
+        <h2 id="footer-topics" class="mb-4 font-display text-base font-semibold text-ink">
+          Topic Clusters
+        </h2>
+        <ul class="space-y-2.5 text-sm text-muted">
+          {categories.map((cat) => (
             <li>
               <a
-                href={l.href}
-                class="block transition-colors hover:text-accent"
+                href={`/category/${cat.slug}`}
+                class="flex items-center justify-between gap-2 transition-colors hover:text-accent"
               >
-                {l.label}
+                <span>{cat.name}</span>
+                <span class="font-mono text-[11px] text-muted/80">{cat.metric}</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
 
+      <!-- Direct Betnex Channels -->
       <section aria-labelledby="footer-contact">
-        <h2 id="footer-contact" class="mb-4 text-lg font-semibold">
-          Contact Us
+        <h2 id="footer-contact" class="mb-4 font-display text-base font-semibold text-ink">
+          Betnex Infrastructure
         </h2>
-        <address class="space-y-2 text-sm not-italic text-muted">
-          <p>123 Innovation Street</p>
-          <p>Tech City, TC 12345</p>
-          <p>
-            Phone:{" "}
-            <a href="tel:+11234567890" class="hover:text-accent">
-              (123) 456-7890
+        <address class="space-y-2.5 text-sm not-italic text-muted">
+          <p class="flex items-center gap-2">
+            <Mail size={15} class="text-accent shrink-0" aria-hidden="true" />
+            <a href={`mailto:${SITE.contact.email}`} class="hover:text-accent">
+              {SITE.contact.email}
             </a>
           </p>
-          <p>
-            Email:{" "}
-            <a href="mailto:hello@betnex.co" class="hover:text-accent">
-              hello@betnex.co
+          <p class="flex items-center gap-2">
+            <Send size={15} class="text-signal shrink-0" aria-hidden="true" />
+            <a
+              href={SITE.contact.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-accent"
+            >
+              Telegram {SITE.contact.telegramHandle}
+            </a>
+          </p>
+          <p class="flex items-center gap-2">
+            <Phone size={15} class="text-accent shrink-0" aria-hidden="true" />
+            <a
+              href={SITE.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-accent"
+            >
+              {SITE.contact.phoneDisplay}
+            </a>
+          </p>
+          <p class="pt-1">
+            <a
+              href={SITE.parentDomain}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              <span>Main Platform · betnex.co</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </p>
         </address>
-      </section>
 
-      <section aria-labelledby="footer-social">
-        <h2 id="footer-social" class="mb-4 text-lg font-semibold">
-          Follow Us
-        </h2>
-        <ul class="flex gap-3">
-          {socials.map(({ href, label, icon: Icon }) => (
-            <li>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer me"
-                class="flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent/15 hover:text-accent"
-              >
-                <Icon size={18} aria-hidden="true" />
-                <span class="sr-only">{label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href="/rss.xml"
+            class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-[11px] text-muted ring-1 ring-line transition-colors hover:text-accent"
+          >
+            <Rss size={12} aria-hidden="true" />
+            RSS
+          </a>
+          <a
+            href="/sitemap.xml"
+            class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-[11px] text-muted ring-1 ring-line transition-colors hover:text-accent"
+          >
+            <FileCode2 size={12} aria-hidden="true" />
+            Sitemap
+          </a>
+        </div>
       </section>
     </div>
 
-    <div class="mt-12 border-t border-line py-8 text-center">
-      <p class="text-sm text-muted">© {year} Betnex. All rights reserved.</p>
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line py-8 text-xs text-muted md:flex-row md:items-center">
+      <p>© {year} {SITE.brand} ({SITE.domain.replace("https://", "")}). Built for {SITE.parentDomain.replace("https://", "")}.</p>
+      <p class="max-w-xl leading-relaxed">{SITE.complianceNotice}</p>
     </div>
   </div>
 </footer>
+
+<script>
+  function initFooterNewsletter() {
+    const form = document.querySelector<HTMLFormElement>("[data-newsletter-form]");
+    const status = document.querySelector<HTMLElement>("[data-newsletter-status]");
+    if (!form || !status || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = form.querySelector<HTMLInputElement>("input[type='email']");
+      const email = input?.value.trim();
+      if (!email) return;
+      status.textContent = `Confirmed: ${email} queued for Betnex Tech briefings.`;
+      status.classList.remove("hidden");
+      form.reset();
+    });
+  }
+  document.addEventListener("astro:page-load", initFooterNewsletter);
+</script>

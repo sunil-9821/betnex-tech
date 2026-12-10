@@ -1,0 +1,245 @@
+---
+import { Mail, Send, Phone, ArrowUpRight, Copy, Check } from "lucide-astro";
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../data/site";
+import { buildBreadcrumbSchema } from "../data/seo";
+
+const breadcrumbs = buildBreadcrumbSchema([
+  { name: "Home", url: "/" },
+  { name: "Contact & Sandbox Keys", url: "/contact" },
+]);
+---
+
+<Layout
+  title="Contact Betnex Sales & Request Free Sandbox API Keys"
+  description="Connect with Betnex sales and engineering via contact@betnex.co, Telegram @sales_betnex, or WhatsApp +91 78775 43411 to provision free staging sandbox keys."
+  schemas={[breadcrumbs]}
+>
+  <section class="border-b border-line bg-surface pt-32 pb-14">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+        <span class="size-1.5 rounded-full bg-signal"></span>
+        Direct Engineering &amp; Commercial Desk
+      </p>
+      <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+        Request free <em class="accent">sandbox</em> access.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Get staging credentials (<code class="font-mono text-sm text-ink">x-betnex-key</code>),
+        book a Turnkey architecture review, or inquire about Diamond Exchange
+        cricket feeds.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <!-- Verified Direct Channels -->
+      <div class="space-y-4">
+        <a
+          href={`mailto:${SITE.contact.email}`}
+          class="flex items-start gap-4 rounded-3xl border border-line bg-surface p-6 transition-all hover:border-accent"
+        >
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-soft text-accent">
+            <Mail size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Email</p>
+            <p class="mt-1 font-display text-lg font-semibold text-ink">
+              {SITE.contact.email}
+            </p>
+            <p class="mt-1 text-xs text-muted">Commercial terms, Turnkey &amp; API onboarding</p>
+          </div>
+        </a>
+
+        <a
+          href={SITE.contact.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-start gap-4 rounded-3xl border border-line bg-surface p-6 transition-all hover:border-signal"
+        >
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-soft text-signal">
+            <Send size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Telegram Sales</p>
+            <p class="mt-1 font-display text-lg font-semibold text-ink">
+              {SITE.contact.telegramHandle}
+            </p>
+            <p class="mt-1 text-xs text-muted">Fastest channel for free sandbox key provisioning</p>
+          </div>
+        </a>
+
+        <a
+          href={SITE.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-start gap-4 rounded-3xl border border-line bg-surface p-6 transition-all hover:border-accent"
+        >
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-soft text-accent">
+            <Phone size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">WhatsApp / Phone</p>
+            <p class="mt-1 font-display text-lg font-semibold text-ink">
+              {SITE.contact.phoneDisplay}
+            </p>
+            <p class="mt-1 text-xs text-muted">Direct operator onboarding assistance</p>
+          </div>
+        </a>
+
+        <a
+          href={SITE.parentDomain}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between rounded-3xl border border-line bg-ink p-6 text-surface transition-opacity hover:opacity-95"
+        >
+          <div>
+            <p class="font-mono text-xs text-signal">Main Platform Portal</p>
+            <p class="mt-1 font-display text-lg font-semibold">www.betnex.co</p>
+          </div>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+
+      <!-- Interactive Inquiry Brief Composer -->
+      <div class="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+        <h2 class="font-display text-2xl font-semibold text-ink">
+          Compose Integration Brief
+        </h2>
+        <p class="mt-1.5 text-sm text-muted">
+          Generate a structured onboarding brief ready to send to{" "}
+          <span class="font-mono text-ink">{SITE.contact.email}</span> or paste
+          into Telegram <span class="font-mono text-ink">{SITE.contact.telegramHandle}</span>.
+        </p>
+
+        <form data-brief-form class="mt-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="req-brand" class="mb-1.5 block font-mono text-xs font-medium text-ink">
+                Operator / Brand Name
+              </label>
+              <input
+                id="req-brand"
+                name="brand"
+                type="text"
+                required
+                placeholder="e.g. Apex Gaming"
+                class="h-10 w-full rounded-xl border border-line bg-bg px-3.5 text-sm text-ink placeholder:text-muted"
+              />
+            </div>
+            <div>
+              <label for="req-region" class="mb-1.5 block font-mono text-xs font-medium text-ink">
+                Primary Target Region
+              </label>
+              <select
+                id="req-region"
+                name="region"
+                class="h-10 w-full rounded-xl border border-line bg-bg px-3 text-sm text-ink"
+              >
+                <option value="Asia (13% GGR Tier)">Asia (India / Bangladesh / SEA)</option>
+                <option value="Global (16% GGR Tier)">Global / Rest of World</option>
+                <option value="Multi-Region">Multi-Region Operations</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="req-route" class="mb-1.5 block font-mono text-xs font-medium text-ink">
+              Integration Track
+            </label>
+            <select
+              id="req-route"
+              name="route"
+              class="h-10 w-full rounded-xl border border-line bg-bg px-3 text-sm text-ink"
+            >
+              <option value="Casino Aggregator API (24–72h)">Casino Aggregator API (40,000+ Games)</option>
+              <option value="Diamond Exchange & Cricket Feed">Diamond Exchange &amp; Cricket Fancy API</option>
+              <option value="Turnkey Casino Platform (~14 Days)">Turnkey Platform (Dedicated Cluster)</option>
+              <option value="White-Label Solution">White-Label Casino / Sportsbook</option>
+              <option value="Telegram Bot & Mini-App Casino">Telegram Bot &amp; Mini-App Casino</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="req-notes" class="mb-1.5 block font-mono text-xs font-medium text-ink">
+              Wallet Version / Notes
+            </label>
+            <textarea
+              id="req-notes"
+              name="notes"
+              rows={3}
+              placeholder="e.g. Need V2 callbacks with AES encryption, INR + USDT support..."
+              class="w-full rounded-xl border border-line bg-bg p-3.5 text-sm text-ink placeholder:text-muted"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 text-xs font-semibold text-surface transition-colors hover:bg-accent"
+            >
+              <Mail size={14} aria-hidden="true" />
+              <span>Open Email Draft</span>
+            </button>
+            <button
+              type="button"
+              data-copy-brief
+              class="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-accent"
+            >
+              <Copy size={14} aria-hidden="true" />
+              <span>Copy for Telegram</span>
+            </button>
+          </div>
+
+          <p
+            data-brief-feedback
+            class="hidden items-center gap-2 rounded-xl bg-signal/15 px-3.5 py-2 font-mono text-xs text-signal"
+          >
+            <Check size={14} aria-hidden="true" />
+            <span>Brief copied! Paste directly to @sales_betnex on Telegram.</span>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ salesEmail: SITE.contact.email }}>
+  function initContactComposer() {
+    const form = document.querySelector("[data-brief-form]");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
+    const copyBtn = form.querySelector("[data-copy-brief]");
+    const feedback = form.querySelector("[data-brief-feedback]");
+
+    const buildBody = () => {
+      const data = new FormData(form);
+      return [
+        `Operator / Brand: ${data.get("brand") || "N/A"}`,
+        `Target Region: ${data.get("region") || "N/A"}`,
+        `Integration Track: ${data.get("route") || "N/A"}`,
+        `Notes: ${data.get("notes") || "Requesting free sandbox API keys"}`,
+      ].join("\n");
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = buildBody();
+      const subject = encodeURIComponent("Betnex Sandbox & Integration Request");
+      window.location.href = `mailto:${salesEmail}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const body = buildBody();
+      await navigator.clipboard.writeText(body);
+      if (feedback) {
+        feedback.classList.remove("hidden");
+        feedback.classList.add("flex");
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initContactComposer);
+</script>

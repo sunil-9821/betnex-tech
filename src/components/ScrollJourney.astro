@@ -1,82 +1,145 @@
 ---
-const steps = [
-  {
-    n: "01",
-    title: "Write",
-    text: "Draft in Markdown with typed frontmatter.",
-  },
-  {
-    n: "02",
-    title: "Optimize",
-    text: "Semantic HTML, meta tags and schema, built in.",
-  },
-  { n: "03", title: "Publish", text: "Ship static pages that load instantly." },
-];
+import { ArrowRight, Terminal } from "lucide-astro";
+import { setupRoutes } from "@/data/setupRoutes";
+
+const apiRoute = setupRoutes[0];
+const steps = apiRoute.waypoints;
 ---
 
-<section class="journey" aria-labelledby="journey-title" data-journey>
+<section
+  class="journey relative"
+  aria-labelledby="journey-title"
+  data-journey
+>
   <div class="stage">
     <div class="copy">
-      <p class="label">How Betnex works</p>
-      <h2 id="journey-title">
-        From idea to <em class="accent">published.</em>
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+        <span class="size-1.5 rounded-full bg-signal"></span>
+        Live Integration Trajectory · {apiRoute.timeline}
+      </div>
+
+      <h2 id="journey-title" class="font-display">
+        From sandbox keys to <em class="accent">production.</em>
       </h2>
+
       <ol class="steps">
-        {steps.map((s) => (
-          <li data-step>
+        {steps.map((s, idx) => (
+          <li data-step data-index={idx}>
             <h3>
-              <span>{s.n}</span>
+              <span>{s.code}</span>
               {s.title}
+              <em class="ml-auto font-mono text-[11px] not-italic text-signal">
+                {s.duration}
+              </em>
             </h3>
-            <p>{s.text}</p>
+            <p>{s.summary}</p>
           </li>
         ))}
       </ol>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href="/setup"
+          class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-surface transition-all hover:bg-accent"
+        >
+          <span>Explore All 4 Setup Routes</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+        <a
+          href="/blog/casino-game-aggregator-api-single-wallet-architecture"
+          class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          Read API Architecture
+        </a>
+      </div>
     </div>
 
-    <div class="visual" aria-hidden="true">
-      <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-        </defs>
-        <path
-          data-route
-          class="route"
-          d="M200 30 C330 110 330 190 200 250 C70 310 70 400 200 460 C290 505 300 540 200 575"
-        />
-        <path
-          data-progress
-          class="progress"
-          d="M200 30 C330 110 330 190 200 250 C70 310 70 400 200 460 C290 505 300 540 200 575"
-        />
-        {steps.map((s) => (
-          <g data-node class="node">
-            <circle r="26" class="node-ring" />
-            <text y="5" text-anchor="middle">
-              {s.n}
-            </text>
+    <div class="visual-wrap">
+      <div class="visual" aria-hidden="true">
+        <svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="betnex-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+            <linearGradient id="journey-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="var(--color-accent)" />
+              <stop offset="100%" stop-color="var(--color-signal)" />
+            </linearGradient>
+          </defs>
+          <path
+            data-route
+            class="route"
+            d="M200 28 C330 95 330 160 200 212 C70 264 70 336 200 388 C320 434 310 495 200 535"
+          />
+          <path
+            data-progress
+            class="progress"
+            d="M200 28 C330 95 330 160 200 212 C70 264 70 336 200 388 C320 434 310 495 200 535"
+          />
+          {steps.map((s) => (
+            <g data-node class="node">
+              <circle r="24" class="node-ring" />
+              <text y="5" text-anchor="middle">
+                {s.code}
+              </text>
+            </g>
+          ))}
+          <g data-plane>
+            <circle r="18" class="plane-glow" filter="url(#betnex-glow)"></circle>
+            <path d="M14 0 L-9 -9 L-4 0 L-9 9 Z" class="plane"></path>
           </g>
-        ))}
-        <g data-plane>
-          <circle r="18" class="plane-glow" filter="url(#glow)"></circle>
-          <path d="M14 0 L-9 -9 L-4 0 L-9 9 Z" class="plane"></path>
-        </g>
-      </svg>
+        </svg>
+      </div>
+
+      <!-- Live Telemetry Payload Synced With Scroll -->
+      <div
+        class="mt-3 overflow-hidden rounded-2xl border border-line bg-ink p-4 text-surface shadow-xl"
+        aria-live="polite"
+      >
+        <div class="flex items-center justify-between gap-2 border-b border-surface/10 pb-2.5">
+          <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-signal">
+            <Terminal size={13} aria-hidden="true" />
+            <span data-journey-endpoint>{steps[0].endpointOrDeliverable}</span>
+          </span>
+          <span
+            data-journey-duration
+            class="rounded-full bg-surface/10 px-2 py-0.5 font-mono text-[10px] text-soft"
+          >
+            {steps[0].duration}
+          </span>
+        </div>
+        <pre
+          data-journey-payload
+          class="mt-2.5 max-h-28 overflow-x-auto font-mono text-[11px] leading-relaxed text-soft/90"
+        ><code>{steps[0].samplePayload}</code></pre>
+      </div>
     </div>
   </div>
 </section>
 
-<script>
-  const root = document.querySelector<HTMLElement>("[data-journey]");
-  if (root) {
-    const route = root.querySelector<SVGPathElement>("[data-route]")!;
-    const progress = root.querySelector<SVGPathElement>("[data-progress]")!;
-    const plane = root.querySelector<SVGGElement>("[data-plane]")!;
-    const nodes = Array.from(root.querySelectorAll<SVGGElement>("[data-node]"));
-    const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
-    const stops = [0.12, 0.5, 0.88];
+<script define:vars={{ stepsData: steps.map((s) => ({ endpoint: s.endpointOrDeliverable, duration: s.duration, payload: s.samplePayload })) }}>
+  let cleanupJourney = null;
+
+  function initScrollJourney() {
+    if (cleanupJourney) {
+      cleanupJourney();
+      cleanupJourney = null;
+    }
+
+    const root = document.querySelector("[data-journey]");
+    if (!root) return;
+    const route = root.querySelector("[data-route]");
+    const progress = root.querySelector("[data-progress]");
+    const plane = root.querySelector("[data-plane]");
+    const nodes = Array.from(root.querySelectorAll("[data-node]"));
+    const stepEls = Array.from(root.querySelectorAll("[data-step]"));
+    const endpointEl = root.querySelector("[data-journey-endpoint]");
+    const durationEl = root.querySelector("[data-journey-duration]");
+    const payloadEl = root.querySelector("[data-journey-payload] code");
+
+    if (!route || !progress || !plane) return;
+
+    const stops = [0.05, 0.36, 0.67, 0.96];
     const total = route.getTotalLength();
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -86,7 +149,9 @@ const steps = [
       n.setAttribute("transform", `translate(${p.x} ${p.y})`);
     });
 
+    let lastActiveIdx = -1;
     let ticking = false;
+
     const update = () => {
       ticking = false;
       const r = root.getBoundingClientRect();
@@ -99,20 +164,25 @@ const steps = [
       const a = route.getPointAtLength(Math.min(total, len + 2));
       const b = route.getPointAtLength(Math.max(0, len - 2));
       const angle = (Math.atan2(a.y - b.y, a.x - b.x) * 180) / Math.PI;
-      plane.setAttribute(
-        "transform",
-        `translate(${pt.x} ${pt.y}) rotate(${angle})`,
-      );
+      plane.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${angle})`);
 
-      let current = -1;
+      let current = 0;
       stops.forEach((s, i) => {
-        if (p >= s - 0.02) current = i;
+        if (p >= s - 0.06) current = i;
       });
-      steps.forEach((el, i) => {
+
+      stepEls.forEach((el, i) => {
         el.classList.toggle("is-on", i <= current);
         el.classList.toggle("is-now", i === current);
       });
       nodes.forEach((n, i) => n.classList.toggle("is-on", i <= current));
+
+      if (current !== lastActiveIdx && stepsData[current]) {
+        lastActiveIdx = current;
+        if (endpointEl) endpointEl.textContent = stepsData[current].endpoint;
+        if (durationEl) durationEl.textContent = stepsData[current].duration;
+        if (payloadEl) payloadEl.textContent = stepsData[current].payload;
+      }
     };
 
     const onScroll = () => {
@@ -121,28 +191,42 @@ const steps = [
         requestAnimationFrame(update);
       }
     };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     update();
+
+    cleanupJourney = () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }
+
+  document.addEventListener("astro:page-load", initScrollJourney);
+  document.addEventListener("astro:before-swap", () => {
+    if (cleanupJourney) {
+      cleanupJourney();
+      cleanupJourney = null;
+    }
+  });
 </script>
 
 <style>
   .journey {
-    height: 360svh;
+    height: 330svh;
     position: relative;
   }
   .stage {
     position: sticky;
     top: 0;
-    height: 100svh;
+    min-height: 100svh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.08fr 0.92fr;
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
     max-width: 72rem;
     margin: 0 auto;
-    padding: 6rem 1.5rem 2rem;
+    padding: 6.25rem 1.5rem 2.5rem;
     isolation: isolate;
   }
   .stage::before {
@@ -152,73 +236,76 @@ const steps = [
     z-index: -1;
     background-image:
       linear-gradient(
-        color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+        color-mix(in oklab, var(--color-line) 65%, transparent) 1px,
         transparent 1px
       ),
       linear-gradient(
         90deg,
-        color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+        color-mix(in oklab, var(--color-line) 65%, transparent) 1px,
         transparent 1px
       );
-    background-size: 56px 56px;
-    mask-image: radial-gradient(70% 70% at 60% 50%, #000 40%, transparent 100%);
-  }
-  .label {
-    font-size: 11px;
-    font-weight: 560;
-    letter-spacing: 0.17em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    margin-bottom: 1.25rem;
+    background-size: 52px 52px;
+    mask-image: radial-gradient(72% 72% at 58% 50%, #000 40%, transparent 100%);
   }
   h2 {
-    font-size: clamp(2rem, 4.2vw, 3.75rem);
-    font-weight: 450;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
+    font-size: clamp(2rem, 3.8vw, 3.35rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
     color: var(--color-ink);
   }
   .steps {
     display: grid;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
+    gap: 1.15rem;
+    margin-top: 1.85rem;
     list-style: none;
     padding: 0;
   }
   .steps li {
-    opacity: 0.3;
+    opacity: 0.34;
+    border-left: 2px solid var(--color-line);
+    padding-left: 1rem;
     transition:
-      opacity 500ms,
-      transform 500ms;
+      opacity 450ms,
+      border-color 450ms,
+      transform 450ms;
   }
   .steps li.is-on {
-    opacity: 0.6;
+    opacity: 0.72;
+    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line));
   }
   .steps li.is-now {
     opacity: 1;
+    border-color: var(--color-accent);
     transform: translateX(6px);
   }
   h3 {
     display: flex;
-    gap: 0.9rem;
-    font-size: 12px;
-    font-weight: 560;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--color-ink);
   }
   h3 span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--color-accent);
   }
   .steps p {
-    margin-top: 0.35rem;
-    font-size: clamp(1.05rem, 1.3vw, 1.3rem);
-    letter-spacing: -0.015em;
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
     color: var(--color-muted);
+  }
+  .visual-wrap {
+    display: flex;
+    flex-direction: column;
   }
   .visual svg {
     width: 100%;
-    height: min(78svh, 640px);
+    height: min(48svh, 410px);
     overflow: visible;
   }
   .route {
@@ -230,7 +317,7 @@ const steps = [
   }
   .progress {
     fill: none;
-    stroke: var(--color-accent);
+    stroke: url(#journey-grad);
     stroke-width: 4;
     stroke-linecap: round;
   }
@@ -239,14 +326,15 @@ const steps = [
     stroke: var(--color-line);
     stroke-width: 2;
     transition:
-      stroke 400ms,
-      fill 400ms;
+      stroke 350ms,
+      fill 350ms;
   }
   .node text {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    font-family: var(--font-mono);
     fill: var(--color-muted);
-    transition: fill 400ms;
+    transition: fill 350ms;
   }
   .node.is-on .node-ring {
     stroke: var(--color-accent);
@@ -259,26 +347,26 @@ const steps = [
     fill: var(--color-ink);
   }
   .plane-glow {
-    fill: var(--color-accent);
-    opacity: 0.55;
+    fill: var(--color-signal);
+    opacity: 0.6;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 860px) {
     .journey {
-      height: 320svh;
+      height: auto;
     }
     .stage {
+      position: relative;
+      height: auto;
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-      padding-top: 5.5rem;
-      gap: 0.5rem;
+      padding-top: 4rem;
+      gap: 1.5rem;
     }
-    .steps {
-      margin-top: 1.25rem;
-      gap: 0.75rem;
+    .steps li {
+      opacity: 1;
     }
     .visual svg {
-      height: 38svh;
+      height: 300px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -288,7 +376,6 @@ const steps = [
     .stage {
       position: relative;
       height: auto;
-      min-height: 100svh;
     }
     .steps li {
       opacity: 1;

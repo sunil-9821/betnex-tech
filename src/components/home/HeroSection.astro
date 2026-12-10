@@ -1,11 +1,11 @@
 ---
+import { ArrowRight, Sparkles, GitBranch } from "lucide-astro";
 import { BackgroundCubesGrid } from "../background-cubes-grid";
-
-const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
+import { SITE, categories } from "../../data/site";
 ---
 
 <section
-  class="relative isolate flex min-h-svh w-full items-center justify-center overflow-hidden bg-[#0b0b0d] px-4 py-24 text-center text-white"
+  class="relative isolate flex min-h-svh w-full flex-col justify-center overflow-hidden bg-ink px-4 pt-32 pb-16 text-surface sm:px-6"
   aria-labelledby="hero-title"
 >
   <BackgroundCubesGrid
@@ -15,50 +15,88 @@ const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
   />
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_45%,rgba(11,11,13,0.8),transparent)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_50%_at_50%_42%,color-mix(in_oklab,var(--color-ink)_88%,transparent),transparent)]"
   ></div>
 
-  <div class="relative z-10 w-full">
-    <p
-      class="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.17em] text-neutral-300 backdrop-blur-xs"
+  <div class="relative z-10 mx-auto w-full max-w-6xl text-center">
+    <!-- Live Status Pill -->
+    <a
+      href={SITE.parentDomain}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-surface/15 bg-surface/8 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-soft backdrop-blur-xs transition-colors hover:border-signal/60"
     >
-      <span class="size-1.5 rounded-full bg-accent"></span> betnex.co
-    </p>
+      <span class="size-2 rounded-full bg-signal animate-pulse-slow"></span>
+      <span>betnex.tech · Official Journal for betnex.co</span>
+    </a>
+
+    <!-- Headline with single Fraunces italic accent word -->
     <h1
       id="hero-title"
-      class="mx-auto max-w-4xl text-5xl font-medium leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl md:text-7xl"
+      class="mx-auto max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-surface sm:text-6xl md:text-7xl"
     >
-      Tech stories, written to be <em class="accent">found.</em>
+      iGaming infrastructure, engineered to <em class="accent text-signal!">scale.</em>
     </h1>
-    <p class="mx-auto mt-6 max-w-xl text-lg text-neutral-400">
-      Practical guides on Astro, Tailwind and TypeScript. Fast pages, clean
-      markup, zero fluff.
+
+    <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-soft/80 sm:text-lg">
+      Deep engineering guides, single-wallet security patterns, Diamond Exchange
+      blueprints, and GGR economics for operators building on{" "}
+      <strong class="font-semibold text-surface">Betnex</strong>.
     </p>
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+
+    <!-- Primary CTAs -->
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
       <a
-        href="#latest"
-        class="rounded-full bg-white px-7 py-3 text-sm font-medium text-[#111] transition-colors hover:bg-neutral-200"
+        href="/blog"
+        class="inline-flex items-center gap-2 rounded-full bg-surface px-7 py-3.5 text-sm font-semibold text-ink shadow-lg transition-all hover:bg-soft"
       >
-        Read the blog
+        <Sparkles size={16} class="text-accent" aria-hidden="true" />
+        <span>Explore Engineering Blog</span>
+        <ArrowRight size={15} aria-hidden="true" />
       </a>
       <a
-        href="#footer-newsletter"
-        class="rounded-full border border-white/25 px-7 py-3 text-sm font-medium text-white transition-colors hover:border-white/50 hover:bg-white/5"
+        href="/setup"
+        class="inline-flex items-center gap-2 rounded-full border border-surface/25 bg-surface/5 px-7 py-3.5 text-sm font-semibold text-surface backdrop-blur-xs transition-all hover:border-signal hover:bg-surface/10"
       >
-        Subscribe
+        <GitBranch size={16} class="text-signal" aria-hidden="true" />
+        <span>Animated Setup Routes</span>
       </a>
     </div>
+
+    <!-- Topic Cluster Quick Links -->
     <ul
-      class="mx-auto mt-12 flex max-w-xl flex-wrap justify-center gap-2"
-      aria-label="Topics"
+      class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2"
+      aria-label="Editorial topic clusters"
     >
-      {
-        topics.map((t) => (
-          <li class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs text-neutral-300 backdrop-blur-xs">
-            {t}
-          </li>
-        ))
-      }
+      {categories.map((cat) => (
+        <li>
+          <a
+            href={`/category/${cat.slug}`}
+            class="inline-flex items-center gap-2 rounded-full border border-surface/15 bg-surface/8 px-3.5 py-1.5 font-mono text-xs text-soft/90 backdrop-blur-xs transition-all hover:border-accent hover:bg-accent/25 hover:text-surface"
+          >
+            <span>{cat.name}</span>
+            <span class="text-signal">{cat.metric}</span>
+          </a>
+        </li>
+      ))}
     </ul>
+
+    <!-- Verified Betnex Telemetry Strip -->
+    <dl
+      class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4"
+      aria-label="Betnex verified infrastructure benchmarks"
+    >
+      {SITE.stats.map((stat) => (
+        <div class="rounded-2xl border border-surface/12 bg-surface/6 p-4 text-left backdrop-blur-sm">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-soft/70">
+            {stat.label}
+          </dt>
+          <dd class="mt-1 font-display text-2xl font-bold tracking-tight text-surface sm:text-3xl">
+            {stat.value}
+          </dd>
+          <dd class="mt-0.5 text-xs text-soft/65">{stat.note}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

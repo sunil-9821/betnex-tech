@@ -1,0 +1,482 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Calendar,
+  CheckCircle2,
+  Copy,
+  ChevronDown,
+  Tag,
+} from "lucide-astro";
+import Layout from "../../layouts/Layout.astro";
+import DiagramArt from "../../components/common/DiagramArt.astro";
+import MorePostCard from "../../components/blogs/MorePostCard.astro";
+import { articles, getRelatedArticles } from "../../data/articles";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from "../../data/seo";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const related = getRelatedArticles(article, 3);
+const currentIndex = articles.findIndex((a) => a.slug === article.slug);
+const prevArticle = currentIndex > 0 ? articles[currentIndex - 1] : null;
+const nextArticle =
+  currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
+
+const publishLabel = new Date(`${article.publishDate}T00:00:00`).toLocaleDateString(
+  "en-US",
+  { month: "long", day: "numeric", year: "numeric" },
+);
+
+const schemas = [
+  buildArticleSchema(article),
+  buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Insights", url: "/blog" },
+    { name: article.category, url: `/category/${article.categorySlug}` },
+    { name: article.title, url: `/blog/${article.slug}` },
+  ]),
+  buildFaqSchema(article.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+---
+
+<Layout
+  title={article.seoTitle}
+  description={article.description}
+  image={article.coverImage}
+  type="article"
+  publishedTime={`${article.publishDate}T00:00:00Z`}
+  modifiedTime={`${article.updatedDate}T00:00:00Z`}
+  schemas={schemas}
+>
+  <!-- Real-Time Scroll Reading Progress Bar -->
+  <div
+    aria-hidden="true"
+    class="fixed inset-x-0 top-0 z-50 h-1 bg-transparent"
+  >
+    <div
+      data-read-progress
+      class="h-full w-0 bg-linear-to-r from-accent to-signal transition-[width] duration-75"
+    ></div>
+  </div>
+
+  <article class="pb-16 pt-28 sm:pt-32">
+    <!-- Article Hero Header -->
+    <header class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+        <a href="/" class="hover:text-accent">Home</a>
+        <span>/</span>
+        <a href="/blog" class="hover:text-accent">Insights</a>
+        <span>/</span>
+        <a href={`/category/${article.categorySlug}`} class="text-accent hover:underline">
+          {article.category}
+        </a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <a
+          href={`/category/${article.categorySlug}`}
+          class="inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 font-semibold uppercase tracking-wider text-accent ring-1 ring-line"
+        >
+          <span class="size-1.5 rounded-full bg-signal"></span>
+          {article.category}
+        </a>
+        <span class="inline-flex items-center gap-1.5 text-muted">
+          <Calendar size={13} aria-hidden="true" />
+          <time datetime={article.publishDate}>{publishLabel}</time>
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-signal">
+          <Clock size={13} aria-hidden="true" />
+          {article.readTimeMinutes} min read
+        </span>
+      </div>
+
+      <h1
+        transition:name={`title-${article.slug}`}
+        class="mt-5 font-display text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl"
+      >
+        {article.title}
+      </h1>
+
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
+        {article.description}
+      </p>
+
+      <!-- Author Row -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+        <div class="flex items-center gap-3">
+          <span class="flex size-10 items-center justify-center rounded-full bg-ink font-mono text-xs font-semibold text-surface">
+            {article.author.initials}
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-ink">{article.author.name}</p>
+            <p class="text-xs text-muted">{article.author.role} · Betnex Tech</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          {article.tags.map((tag) => (
+            <span class="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 font-mono text-[11px] text-muted ring-1 ring-line">
+              <Tag size={11} aria-hidden="true" />
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Morphing Cover Image -->
+      <div class="mt-8 overflow-hidden rounded-3xl border border-line bg-ink shadow-xl">
+        <img
+          src={article.coverImage}
+          alt={article.title}
+          transition:name={`cover-${article.slug}`}
+          class="aspect-16/8 w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+
+    <!-- Main Two-Column Reading Layout: Prose + Sticky Interactive TOC -->
+    <div class="mx-auto mt-12 grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_290px]">
+      <div class="min-w-0">
+        <!-- Executive Key Takeaways -->
+        <section
+          aria-labelledby="takeaways-heading"
+          class="rounded-3xl border border-accent/25 bg-surface p-6 shadow-sm sm:p-7"
+        >
+          <p
+            id="takeaways-heading"
+            class="mb-4 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-accent uppercase"
+          >
+            <span class="size-2 rounded-full bg-signal"></span>
+            Key Engineering Takeaways
+          </p>
+          <ul class="grid gap-3">
+            {article.keyTakeaways.map((point) => (
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                <CheckCircle2
+                  size={17}
+                  class="mt-0.5 shrink-0 text-signal"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Dynamic Architectural Schematic -->
+        <DiagramArt variant={article.diagram} title={article.title} />
+
+        <!-- Article Sections -->
+        <div class="betnex-prose">
+          {article.sections.map((section) => (
+            <section aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.heading}</h2>
+
+              {section.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+
+              {section.table && (
+                <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-surface">
+                  <table class="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr class="border-b border-line bg-soft/70">
+                        {section.table.headers.map((h) => (
+                          <th class="px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr class="border-b border-line last:border-b-0">
+                          {row.map((cell, cIdx) => (
+                            <td
+                              class:list={[
+                                "px-4 py-3 align-top text-xs sm:text-sm",
+                                cIdx === 0 ? "font-semibold text-ink" : "text-muted",
+                              ]}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {section.codeSnippet && (
+                <div class="my-6 overflow-hidden rounded-2xl border border-line bg-ink text-surface shadow-lg">
+                  <div class="flex items-center justify-between border-b border-surface/12 px-4 py-2.5">
+                    <span class="font-mono text-[11px] font-medium text-signal">
+                      {section.codeSnippet.label}
+                    </span>
+                    <button
+                      type="button"
+                      data-copy-snippet={section.codeSnippet.code}
+                      class="inline-flex items-center gap-1.5 rounded-lg bg-surface/10 px-2.5 py-1 font-mono text-[11px] text-soft transition-colors hover:bg-accent"
+                    >
+                      <Copy size={12} aria-hidden="true" />
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-soft/95"><code>{section.codeSnippet.code}</code></pre>
+                </div>
+              )}
+
+              {section.callout && (
+                <aside class="my-6 rounded-2xl border border-signal/35 bg-soft/70 p-5">
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wider text-signal">
+                    {section.callout.label}
+                  </p>
+                  <p class="mt-1.5 mb-0! text-sm text-ink">{section.callout.text}</p>
+                </aside>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        {article.faqs.length > 0 && (
+          <section class="mt-12 rounded-3xl border border-line bg-surface p-6 sm:p-8" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="font-display text-2xl font-semibold text-ink">
+              Frequently Asked Questions
+            </h2>
+            <div class="mt-5 space-y-3">
+              {article.faqs.map((faq) => (
+                <details class="group rounded-2xl border border-line bg-bg/60 p-4 open:border-accent/40 open:bg-soft/45">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-ink">
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      size={17}
+                      class="shrink-0 text-muted transition-transform group-open:rotate-180 group-open:text-accent"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p class="mt-3 text-sm leading-relaxed text-muted">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Prev / Next Navigation -->
+        <nav
+          aria-label="Article sequence"
+          class="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+        >
+          {prevArticle ? (
+            <a
+              href={`/blog/${prevArticle.slug}`}
+              class="group rounded-2xl border border-line bg-surface p-4 transition-all hover:border-accent/50"
+            >
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                <ArrowLeft size={12} aria-hidden="true" />
+                Previous Guide
+              </span>
+              <p class="mt-1.5 line-clamp-2 font-display text-sm font-semibold text-ink group-hover:text-accent">
+                {prevArticle.title}
+              </p>
+            </a>
+          ) : (
+            <div></div>
+          )}
+
+          {nextArticle && (
+            <a
+              href={`/blog/${nextArticle.slug}`}
+              class="group rounded-2xl border border-line bg-surface p-4 text-right transition-all hover:border-accent/50"
+            >
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                Next Guide
+                <ArrowRight size={12} aria-hidden="true" />
+              </span>
+              <p class="mt-1.5 line-clamp-2 font-display text-sm font-semibold text-ink group-hover:text-accent">
+                {nextArticle.title}
+              </p>
+            </a>
+          )}
+        </nav>
+      </div>
+
+      <!-- Sticky Editorial Sidebar (TOC + Sandbox Card) -->
+      <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div class="rounded-3xl border border-line bg-surface p-5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+            On This Page
+          </p>
+          <nav aria-label="Table of contents" class="mt-3">
+            <ul class="space-y-2 border-l border-line pl-3">
+              {article.sections.map((s) => (
+                <li>
+                  <a
+                    href={`#${s.id}`}
+                    data-toc-link={s.id}
+                    class="block text-xs leading-snug text-muted transition-colors hover:text-accent"
+                  >
+                    {s.heading}
+                  </a>
+                </li>
+              ))}
+              {article.faqs.length > 0 && (
+                <li>
+                  <a
+                    href="#faq-heading"
+                    data-toc-link="faq-heading"
+                    class="block text-xs leading-snug text-muted transition-colors hover:text-accent"
+                  >
+                    Frequently Asked Questions
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </div>
+
+        <div class="rounded-3xl border border-accent/30 bg-ink p-5 text-surface shadow-lg">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal">
+            24–72h Integration
+          </p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-surface">
+            Test Betnex API in Sandbox
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-soft/80">
+            Request free staging keys to test 40,000+ games, single-wallet callbacks,
+            and Diamond Exchange feeds.
+          </p>
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href="/setup"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-soft"
+            >
+              Interactive Setup Routes
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full border border-surface/20 px-4 py-2 text-xs font-semibold text-surface transition-colors hover:border-signal"
+            >
+              Contact Sales (@sales_betnex)
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Insights -->
+    <section
+      aria-labelledby="related-heading"
+      class="mx-auto mt-20 max-w-6xl border-t border-line px-4 pt-12 sm:px-6"
+    >
+      <div class="mb-6 flex items-center justify-between">
+        <h2 id="related-heading" class="font-display text-2xl font-semibold text-ink">
+          Continue Reading
+        </h2>
+        <a href="/blog" class="font-mono text-xs font-medium text-accent hover:underline">
+          All Articles →
+        </a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((post) => (
+          <MorePostCard post={post} />
+        ))}
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  let cleanupArticle = null;
+
+  function initArticleReader() {
+    if (cleanupArticle) {
+      cleanupArticle();
+      cleanupArticle = null;
+    }
+
+    const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+    const article = document.querySelector<HTMLElement>("article");
+    if (!bar || !article) return;
+
+    const updateProgress = () => {
+      const rect = article.getBoundingClientRect();
+      const total = Math.max(1, article.offsetHeight - window.innerHeight);
+      const passed = Math.min(total, Math.max(0, -rect.top));
+      bar.style.width = `${(passed / total) * 100}%`;
+    };
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // Active TOC heading observer
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+    const headings = tocLinks
+      .map((l) => document.getElementById(l.dataset.tocLink || ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((l) => {
+              const active = l.dataset.tocLink === entry.target.id;
+              l.classList.toggle("text-accent", active);
+              l.classList.toggle("font-semibold", active);
+              l.classList.toggle("text-muted", !active);
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px" },
+    );
+    headings.forEach((h) => io.observe(h));
+
+    // Code copy buttons
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-snippet]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(btn.dataset.copySnippet || "");
+        const span = btn.querySelector("span");
+        if (span) {
+          span.textContent = "Copied!";
+          setTimeout(() => (span.textContent = "Copy"), 1500);
+        }
+      });
+    });
+
+    cleanupArticle = () => {
+      window.removeEventListener("scroll", updateProgress);
+      io.disconnect();
+    };
+  }
+
+  document.addEventListener("astro:page-load", initArticleReader);
+  document.addEventListener("astro:before-swap", () => {
+    if (cleanupArticle) {
+      cleanupArticle();
+      cleanupArticle = null;
+    }
+  });
+</script>

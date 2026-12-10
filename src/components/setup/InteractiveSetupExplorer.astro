@@ -1,0 +1,405 @@
+---
+import { Check, Copy, Play, Terminal, ArrowRight } from "lucide-astro";
+import { setupRoutes } from "../../data/setupRoutes";
+---
+
+<section
+  data-setup-explorer
+  class="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+  aria-label="Interactive Betnex Setup Routes Explorer"
+>
+  <!-- Route Switcher Tabs -->
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Deployment routes">
+    {setupRoutes.map((route, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${route.id}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        data-route-tab={route.id}
+        class:list={[
+          "setup-tab group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all",
+          idx === 0 ? "is-active" : "",
+        ]}
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="rounded-full bg-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+            {route.badge}
+          </span>
+          <span class="font-mono text-[11px] font-semibold text-signal">
+            {route.timeline}
+          </span>
+        </div>
+        <p class="mt-3 font-display text-base font-semibold leading-snug text-ink">
+          {route.name}
+        </p>
+        <p class="mt-1 font-mono text-[11px] text-muted">{route.commercialModel}</p>
+      </button>
+    ))}
+  </div>
+
+  <!-- Interactive Animated Route Canvas + Inspector -->
+  <div class="mt-8 overflow-hidden rounded-3xl border border-line bg-surface shadow-xl">
+    {setupRoutes.map((route, rIdx) => (
+      <div
+        id={route.id}
+        data-route-panel={route.id}
+        class:list={[rIdx === 0 ? "block" : "hidden"]}
+      >
+        <!-- Route Banner Header -->
+        <div class="flex flex-col justify-between gap-4 border-b border-line bg-soft/45 px-6 py-5 sm:flex-row sm:items-center">
+          <div>
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+              {route.timeline} · {route.commercialModel}
+            </p>
+            <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+              {route.name}
+            </h2>
+            <p class="mt-1 max-w-3xl text-sm text-muted">{route.description}</p>
+          </div>
+          <button
+            type="button"
+            data-animate-route={route.id}
+            class="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2 font-mono text-xs font-semibold text-surface transition-all hover:bg-accent"
+          >
+            <Play size={13} aria-hidden="true" />
+            <span>Replay Signal Flow</span>
+          </button>
+        </div>
+
+        <!-- Animated SVG Waypoint Graph -->
+        <div class="relative border-b border-line bg-blueprint-grid px-4 py-8 sm:px-8">
+          <svg
+            viewBox="0 0 1000 220"
+            class="h-44 w-full overflow-visible sm:h-52"
+            data-route-svg={route.id}
+            role="img"
+            aria-label={`Animated architecture path for ${route.name}`}
+          >
+            <defs>
+              <linearGradient id={`route-grad-${route.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--color-accent)" />
+                <stop offset="100%" stop-color="var(--color-signal)" />
+              </linearGradient>
+            </defs>
+
+            <!-- Dashed track -->
+            <path
+              d={route.svgPath}
+              fill="none"
+              stroke="var(--color-line)"
+              stroke-width="4"
+              stroke-dasharray="4 10"
+              stroke-linecap="round"
+            />
+
+            <!-- Animated active trace -->
+            <path
+              d={route.svgPath}
+              data-trace-path
+              fill="none"
+              stroke={`url(#route-grad-${route.id})`}
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Interactive Waypoint Nodes -->
+            {route.waypoints.map((wp, wIdx) => (
+              <g
+                data-wp-node
+                data-stop={route.stops[wIdx]}
+                data-wp-index={wIdx}
+                class="wp-node cursor-pointer"
+              >
+                <circle
+                  r="28"
+                  fill="var(--color-surface)"
+                  stroke={wIdx === 0 ? "var(--color-accent)" : "var(--color-line)"}
+                  stroke-width="2.5"
+                />
+                <circle
+                  r="34"
+                  fill="none"
+                  stroke="var(--color-signal)"
+                  stroke-opacity="0.25"
+                  stroke-width="1.5"
+                  class="wp-halo"
+                />
+                <text
+                  y="5"
+                  text-anchor="middle"
+                  font-family="var(--font-mono)"
+                  font-size="14"
+                  font-weight="700"
+                  fill="var(--color-ink)"
+                >
+                  {wp.code}
+                </text>
+                <text
+                  y="48"
+                  text-anchor="middle"
+                  font-family="var(--font-display)"
+                  font-size="13"
+                  font-weight="600"
+                  fill="var(--color-ink)"
+                >
+                  {wp.duration}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+
+        <!-- Step Selector + Live Waypoint Spec Panel -->
+        <div class="grid gap-6 p-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <ol class="space-y-2.5">
+            {route.waypoints.map((wp, wIdx) => (
+              <li>
+                <button
+                  type="button"
+                  data-step-btn={wIdx}
+                  class:list={[
+                    "step-btn flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition-all",
+                    wIdx === 0 ? "is-active" : "",
+                  ]}
+                >
+                  <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-soft font-mono text-xs font-semibold text-accent">
+                    {wp.code}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="font-display text-sm font-semibold text-ink">
+                        {wp.title}
+                      </p>
+                      <span class="font-mono text-[11px] text-signal">
+                        {wp.duration}
+                      </span>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-muted">{wp.summary}</p>
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <!-- Waypoint Detail & Payload Box -->
+          <div class="flex flex-col justify-between rounded-2xl border border-line bg-ink p-6 text-surface">
+            {route.waypoints.map((wp, wIdx) => (
+              <div
+                data-step-detail={wIdx}
+                class:list={[wIdx === 0 ? "block" : "hidden"]}
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface/10 pb-3">
+                  <span class="inline-flex items-center gap-2 font-mono text-xs text-signal">
+                    <Terminal size={14} aria-hidden="true" />
+                    {wp.endpointOrDeliverable}
+                  </span>
+                  <span class="rounded-full bg-surface/10 px-2.5 py-0.5 font-mono text-[11px] text-soft">
+                    Step {wp.code} · {wp.duration}
+                  </span>
+                </div>
+
+                <h3 class="mt-4 font-display text-xl font-semibold text-surface">
+                  {wp.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-soft/80">
+                  {wp.summary}
+                </p>
+
+                <ul class="mt-4 space-y-2">
+                  {wp.checklist.map((item) => (
+                    <li class="flex items-start gap-2 text-xs text-soft/90">
+                      <Check size={14} class="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 overflow-hidden rounded-xl border border-surface/12 bg-surface/5">
+                  <div class="flex items-center justify-between border-b border-surface/10 px-3.5 py-2">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-soft/70">
+                      Contract Payload Preview
+                    </span>
+                    <button
+                      type="button"
+                      data-copy-code={wp.samplePayload}
+                      class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] text-soft hover:bg-surface/10"
+                    >
+                      <Copy size={11} aria-hidden="true" />
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre class="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-soft/95"><code>{wp.samplePayload}</code></pre>
+                </div>
+              </div>
+            ))}
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-surface/10 pt-4">
+              <p class="text-xs text-soft/75">
+                <strong class="text-surface">Ideal for:</strong> {route.idealFor}
+              </p>
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-1.5 rounded-full bg-signal px-4 py-2 font-mono text-xs font-semibold text-ink transition-opacity hover:opacity-90"
+              >
+                <span>Request Sandbox Key</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  function initSetupExplorer() {
+    const root = document.querySelector<HTMLElement>("[data-setup-explorer]");
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-route-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-route-panel]"));
+
+    const positionNodesAndAnimate = (panel: HTMLElement, targetStopFraction = 1) => {
+      const svg = panel.querySelector<SVGSVGElement>("[data-route-svg]");
+      const trace = svg?.querySelector<SVGPathElement>("[data-trace-path]");
+      const nodes = Array.from(svg?.querySelectorAll<SVGGElement>("[data-wp-node]") || []);
+      if (!svg || !trace) return;
+
+      const total = trace.getTotalLength();
+      nodes.forEach((node) => {
+        const stop = parseFloat(node.dataset.stop || "0");
+        const pt = trace.getPointAtLength(total * stop);
+        node.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
+      });
+
+      trace.style.transition = "none";
+      trace.style.strokeDasharray = `${total}`;
+      trace.style.strokeDashoffset = `${total}`;
+      void trace.getBoundingClientRect();
+      trace.style.transition = "stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)";
+      trace.style.strokeDashoffset = `${total * (1 - targetStopFraction)}`;
+    };
+
+    const selectStep = (panel: HTMLElement, idx: number) => {
+      const stepBtns = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-step-btn]"));
+      const details = Array.from(panel.querySelectorAll<HTMLElement>("[data-step-detail]"));
+      const nodes = Array.from(panel.querySelectorAll<SVGGElement>("[data-wp-node]"));
+
+      stepBtns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+      details.forEach((d, i) => d.classList.toggle("hidden", i !== idx));
+      nodes.forEach((n, i) => {
+        const circle = n.querySelector("circle");
+        if (circle) {
+          circle.setAttribute("stroke", i <= idx ? "var(--color-accent)" : "var(--color-line)");
+          circle.setAttribute("fill", i === idx ? "var(--color-soft)" : "var(--color-surface)");
+        }
+      });
+
+      const activeNode = nodes[idx];
+      const stop = parseFloat(activeNode?.dataset.stop || "1");
+      const trace = panel.querySelector<SVGPathElement>("[data-trace-path]");
+      if (trace) {
+        const total = trace.getTotalLength();
+        trace.style.transition = "stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1)";
+        trace.style.strokeDashoffset = `${total * (1 - stop)}`;
+      }
+    };
+
+    panels.forEach((panel, pIdx) => {
+      if (pIdx === 0) positionNodesAndAnimate(panel, 0.34);
+
+      panel.querySelectorAll<HTMLButtonElement>("[data-step-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectStep(panel, parseInt(btn.dataset.stepBtn || "0", 10));
+        });
+      });
+
+      panel.querySelectorAll<SVGGElement>("[data-wp-node]").forEach((node) => {
+        node.addEventListener("click", () => {
+          selectStep(panel, parseInt(node.dataset.wpIndex || "0", 10));
+        });
+      });
+
+      panel.querySelector("[data-animate-route]")?.addEventListener("click", () => {
+        positionNodesAndAnimate(panel, 1);
+      });
+    });
+
+    const activateRoute = (routeId: string) => {
+      tabs.forEach((t) => {
+        const active = t.dataset.routeTab === routeId;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        const show = p.dataset.routePanel === routeId;
+        p.classList.toggle("hidden", !show);
+        if (show) positionNodesAndAnimate(p, 1);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activateRoute(tab.dataset.routeTab || "");
+      });
+    });
+
+    // Support deep link hashes like /setup#diamond-exchange
+    const hash = window.location.hash.replace("#", "");
+    if (hash && panels.some((p) => p.dataset.routePanel === hash)) {
+      activateRoute(hash);
+    }
+
+    // Copy buttons
+    root.querySelectorAll<HTMLButtonElement>("[data-copy-code]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copyCode || "";
+        await navigator.clipboard.writeText(text);
+        const label = btn.querySelector("span");
+        if (label) {
+          label.textContent = "Copied";
+          setTimeout(() => (label.textContent = "Copy"), 1600);
+        }
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initSetupExplorer);
+</script>
+
+<style>
+  .setup-tab {
+    border-color: var(--color-line);
+    background: var(--color-surface);
+  }
+  .setup-tab:hover {
+    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line));
+  }
+  .setup-tab.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-soft);
+    box-shadow: 0 12px 26px -14px color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+  .step-btn {
+    border-color: var(--color-line);
+    background: var(--color-bg);
+  }
+  .step-btn:hover {
+    border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-line));
+  }
+  .step-btn.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-soft);
+  }
+  .wp-halo {
+    transition: transform 250ms ease;
+    transform-origin: center;
+  }
+  .wp-node:hover .wp-halo {
+    transform: scale(1.12);
+    stroke-opacity: 0.75;
+  }
+</style>

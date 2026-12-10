@@ -1,69 +1,184 @@
 ---
-import type { Article } from "../../data/articles";
+import { ArrowUpRight, Clock } from "lucide-astro";
+import type { Article } from "@/data/articles";
 
 interface Props {
   article: Article;
+  featured?: boolean;
   priority?: boolean;
 }
 
-const { article, priority = false } = Astro.props;
-const date = new Date(`${article.publishDate}T00:00:00`).toLocaleDateString(
+const { article, featured = false, priority = false } = Astro.props;
+const formattedDate = new Date(`${article.publishDate}T00:00:00`).toLocaleDateString(
   "en-US",
   {
-    month: "long",
+    month: "short",
     day: "numeric",
     year: "numeric",
   },
 );
 ---
 
-<article class="rounded-3xl bg-neutral-50 shadow-sm ring-1 shadow-black/10 ring-black/10 dark:bg-neutral-900 dark:ring-white/10">
-  <div class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 shadow-black/5 ring-black/5 dark:bg-neutral-950 dark:ring-white/10">
-    <div class="aspect-6/4 w-full">
-      <img
-        src={article.image}
-        alt={article.title}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        class="h-full w-full rounded-3xl object-cover shadow-sm ring-1 shadow-black/5 ring-black/5"
-      />
-    </div>
-    <div class="p-4">
-      <p class="mb-2 inline-flex rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-700 ring-1 ring-black/5 dark:bg-neutral-800 dark:text-neutral-300 dark:ring-white/10">
+<article
+  data-article-card
+  data-category={article.categorySlug}
+  data-readtime={article.readTimeMinutes}
+  data-date={article.publishDate}
+  data-keywords={`${article.title} ${article.description} ${article.category} ${article.tags.join(" ")}`.toLowerCase()}
+  class:list={[
+    "group relative flex flex-col justify-between overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1",
+    featured
+      ? "border-accent/35 bg-ink text-surface shadow-xl md:col-span-2 lg:grid lg:grid-cols-[1.08fr_1fr]"
+      : "border-line bg-surface text-ink shadow-sm hover:border-accent/45 hover:shadow-xl",
+  ]}
+>
+  <!-- Cover Visual -->
+  <a
+    href={`/blog/${article.slug}`}
+    class:list={[
+      "relative block overflow-hidden",
+      featured ? "aspect-16/10 lg:aspect-auto lg:h-full" : "aspect-16/10",
+    ]}
+    aria-label={article.title}
+  >
+    <img
+      src={article.coverImage}
+      alt={article.title}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      transition:name={`cover-${article.slug}`}
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+    />
+    <div
+      aria-hidden="true"
+      class:list={[
+        "pointer-events-none absolute inset-0",
+        featured
+          ? "bg-linear-to-t from-ink/70 via-transparent to-transparent lg:bg-linear-to-r lg:from-transparent lg:to-ink/80"
+          : "bg-linear-to-t from-ink/35 via-transparent to-transparent",
+      ]}
+    ></div>
+
+    <div class="absolute left-4 top-4 flex items-center gap-2">
+      <span
+        class:list={[
+          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md",
+          featured
+            ? "bg-surface/15 text-surface ring-1 ring-surface/20"
+            : "bg-surface/92 text-ink ring-1 ring-line",
+        ]}
+      >
+        <span class="size-1.5 rounded-full bg-signal"></span>
         {article.category}
-      </p>
-      <h3 class="text-lg font-medium text-balance text-neutral-800 dark:text-neutral-100">
-        {article.title}
+      </span>
+      {featured && (
+        <span class="rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-surface">
+          Flagship Dossier
+        </span>
+      )}
+    </div>
+  </a>
+
+  <!-- Card Body -->
+  <div class="flex flex-1 flex-col justify-between p-6">
+    <div>
+      <div class="mb-3 flex flex-wrap items-center gap-3 font-mono text-[11px]">
+        <time
+          datetime={article.publishDate}
+          class={featured ? "text-soft/75" : "text-muted"}
+        >
+          {formattedDate}
+        </time>
+        <span class={featured ? "text-surface/25" : "text-line"}>•</span>
+        <span
+          class:list={[
+            "inline-flex items-center gap-1",
+            featured ? "text-signal" : "text-accent",
+          ]}
+        >
+          <Clock size={12} aria-hidden="true" />
+          {article.readTimeMinutes} min read
+        </span>
+      </div>
+
+      <h3
+        transition:name={`title-${article.slug}`}
+        class:list={[
+          "font-display font-semibold tracking-tight text-balance transition-colors",
+          featured
+            ? "text-2xl leading-tight text-surface group-hover:text-soft sm:text-3xl"
+            : "text-xl leading-snug text-ink group-hover:text-accent",
+        ]}
+      >
+        <a href={`/blog/${article.slug}`} class="focus:outline-none">
+          <span class="absolute inset-0" aria-hidden="true"></span>
+          {article.title}
+        </a>
       </h3>
-      <p class="mt-2 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400">
+
+      <p
+        class:list={[
+          "mt-3 line-clamp-3 text-sm leading-relaxed",
+          featured ? "text-soft/80" : "text-muted",
+        ]}
+      >
         {article.description}
       </p>
-    </div>
-  </div>
-  <div class="flex items-center justify-between gap-2 p-4">
-    <div class="flex flex-col gap-2">
-      <div class="flex items-center gap-2">
-        <img
-          src={article.avatar}
-          alt=""
-          class="size-5 rounded-full object-cover"
-        />
-        <p class="text-sm font-normal text-neutral-600 dark:text-neutral-400">
-          {article.authorSuffix ? (
-            <>
-              {article.author}
-              <span class="text-neutral-400 dark:text-neutral-500">
-                {article.authorSuffix}
-              </span>
-            </>
-          ) : (
-            article.author
-          )}
-        </p>
+
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {article.tags.slice(0, 3).map((tag) => (
+          <span
+            class:list={[
+              "rounded-lg px-2.5 py-0.5 font-mono text-[10px]",
+              featured
+                ? "bg-surface/10 text-soft/85"
+                : "bg-soft text-muted",
+            ]}
+          >
+            #{tag}
+          </span>
+        ))}
       </div>
     </div>
-    <p class="shrink-0 text-sm text-neutral-600 transition duration-200 dark:text-neutral-300">
-      <time datetime={article.publishDate}>{date}</time>
-    </p>
+
+    <div
+      class:list={[
+        "mt-6 flex items-center justify-between border-t pt-4",
+        featured ? "border-surface/12" : "border-line",
+      ]}
+    >
+      <div class="flex items-center gap-2.5">
+        <span
+          class:list={[
+            "flex size-8 items-center justify-center rounded-full font-mono text-xs font-semibold",
+            featured
+              ? "bg-accent text-surface"
+              : "bg-soft text-ink ring-1 ring-line",
+          ]}
+        >
+          {article.author.initials}
+        </span>
+        <div>
+          <p class:list={["text-xs font-semibold", featured ? "text-surface" : "text-ink"]}>
+            {article.author.name}
+          </p>
+          <p class:list={["text-[11px]", featured ? "text-soft/70" : "text-muted"]}>
+            {article.author.role}
+          </p>
+        </div>
+      </div>
+
+      <span
+        class:list={[
+          "inline-flex size-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+          featured
+            ? "bg-surface text-ink"
+            : "bg-soft text-ink group-hover:bg-accent group-hover:text-surface",
+        ]}
+        aria-hidden="true"
+      >
+        <ArrowUpRight size={16} />
+      </span>
+    </div>
   </div>
 </article>

@@ -1,0 +1,162 @@
+---
+import { Search, ArrowRight, GitBranch, BookOpen, Tag, X } from "lucide-astro";
+import { articles } from "../../data/articles";
+import { categories } from "../../data/site";
+import { setupRoutes } from "../../data/setupRoutes";
+
+const searchIndex = [
+  ...articles.map((a) => ({
+    kind: "Article",
+    title: a.title,
+    subtitle: `${a.category} · ${a.readTimeMinutes} min read`,
+    href: `/blog/${a.slug}`,
+    keywords: `${a.title} ${a.description} ${a.category} ${a.tags.join(" ")}`.toLowerCase(),
+  })),
+  ...setupRoutes.map((r) => ({
+    kind: "Setup Route",
+    title: r.name,
+    subtitle: `${r.timeline} · ${r.commercialModel}`,
+    href: `/setup#${r.id}`,
+    keywords: `${r.name} ${r.description} ${r.timeline} setup route`.toLowerCase(),
+  })),
+  ...categories.map((c) => ({
+    kind: "Topic",
+    title: c.name,
+    subtitle: c.tagline,
+    href: `/category/${c.slug}`,
+    keywords: `${c.name} ${c.tagline} ${c.description}`.toLowerCase(),
+  })),
+];
+---
+
+<div
+  id="command-palette"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="palette-label"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-ink/55 px-4 pt-[12vh] backdrop-blur-sm"
+>
+  <div class="w-full max-w-2xl overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-line px-5 py-4">
+      <Search size={18} class="text-accent shrink-0" aria-hidden="true" />
+      <label id="palette-label" for="palette-input" class="sr-only">
+        Search Betnex Tech articles, setup routes, and topics
+      </label>
+      <input
+        id="palette-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Search Casino API, Diamond Exchange, Turnkey, GGR, AES..."
+        class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted sm:text-base"
+      />
+      <button
+        type="button"
+        data-close-palette
+        aria-label="Close search"
+        class="rounded-full p-1.5 text-muted transition-colors hover:bg-soft hover:text-ink"
+      >
+        <X size={16} />
+      </button>
+    </div>
+
+    <div class="max-h-[58vh] overflow-y-auto p-3" id="palette-results">
+      {searchIndex.map((item) => (
+        <a
+          href={item.href}
+          data-palette-item
+          data-keywords={item.keywords}
+          class="group flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 transition-colors hover:bg-soft"
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-soft text-accent group-hover:bg-accent group-hover:text-surface">
+              {item.kind === "Article" ? (
+                <BookOpen size={15} />
+              ) : item.kind === "Setup Route" ? (
+                <GitBranch size={15} />
+              ) : (
+                <Tag size={15} />
+              )}
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-medium text-ink">{item.title}</p>
+              <p class="truncate text-xs text-muted">{item.subtitle}</p>
+            </div>
+          </div>
+          <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted group-hover:text-accent">
+            {item.kind}
+            <ArrowRight size={12} />
+          </span>
+        </a>
+      ))}
+      <p id="palette-empty" class="hidden py-8 text-center text-sm text-muted">
+        No matching guides or setup routes found.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-line bg-soft/50 px-5 py-2.5 font-mono text-[11px] text-muted">
+      <span>Betnex Editorial &amp; API Command Index</span>
+      <span>ESC to close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initPalette() {
+    const dialog = document.getElementById("command-palette");
+    const input = document.getElementById("palette-input") as HTMLInputElement | null;
+    const empty = document.getElementById("palette-empty");
+    const items = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-palette-item]"));
+    if (!dialog || !input || dialog.dataset.bound === "true") return;
+    dialog.dataset.bound = "true";
+
+    const open = () => {
+      dialog.classList.remove("hidden");
+      dialog.classList.add("flex");
+      input.value = "";
+      filter("");
+      setTimeout(() => input.focus(), 20);
+    };
+
+    const close = () => {
+      dialog.classList.add("hidden");
+      dialog.classList.remove("flex");
+    };
+
+    const filter = (q: string) => {
+      const needle = q.trim().toLowerCase();
+      let visible = 0;
+      items.forEach((el) => {
+        const hay = el.dataset.keywords || "";
+        const match = !needle || hay.includes(needle);
+        el.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+      empty?.classList.toggle("hidden", visible > 0);
+    };
+
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest("[data-open-palette]")) {
+        e.preventDefault();
+        open();
+      } else if (target.closest("[data-close-palette]") || target === dialog) {
+        close();
+      } else if (target.closest("[data-palette-item]")) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        dialog.classList.contains("hidden") ? open() : close();
+      } else if (e.key === "Escape" && !dialog.classList.contains("hidden")) {
+        close();
+      }
+    });
+
+    input.addEventListener("input", () => filter(input.value));
+  }
+
+  document.addEventListener("astro:page-load", initPalette);
+</script>

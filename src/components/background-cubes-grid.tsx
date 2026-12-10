@@ -876,10 +876,10 @@ function PerspectiveCubes({
   className,
   gridSize = 44,
   gap = 0.08,
-  baseColor = "#2a2a30",
-  waveColor = "#ff6a2b",
-  backgroundColor = "#0b0b0d",
-  glow = 0.9,
+  baseColor,
+  waveColor,
+  backgroundColor,
+  glow = 0.95,
   amplitude = 0.5,
   tilt = 0.7,
   idleRipples = true,
@@ -892,12 +892,21 @@ function PerspectiveCubes({
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
+    const styles = getComputedStyle(document.documentElement);
+    const resolvedInk = styles.getPropertyValue("--color-ink").trim() || "#0b1221";
+    const resolvedAccent = styles.getPropertyValue("--color-accent").trim() || "#4b3fff";
+    const resolvedBg = backgroundColor ?? resolvedInk;
+    const resolvedWave = waveColor ?? resolvedAccent;
+    const resolvedBase =
+      baseColor ??
+      `#${new THREE.Color(resolvedInk).lerp(new THREE.Color("#ffffff"), 0.08).getHexString()}`;
+
     const { update, dispose } = createPerspectiveScene(canvasRef.current, containerRef.current, {
       gridSize,
       gap,
-      baseColor,
-      waveColor,
-      backgroundColor,
+      baseColor: resolvedBase,
+      waveColor: resolvedWave,
+      backgroundColor: resolvedBg,
       glow,
       amplitude,
       tilt,
@@ -918,8 +927,8 @@ function PerspectiveCubes({
     <div
       ref={containerRef}
       aria-hidden
-      className={cn("absolute inset-0 overflow-hidden", className)}
-      style={{ backgroundColor }}
+      className={cn("absolute inset-0 overflow-hidden bg-ink", className)}
+      style={backgroundColor ? { backgroundColor } : undefined}
     >
       <canvas ref={canvasRef} className="block h-full w-full outline-none" />
     </div>

@@ -6,6 +6,8 @@ import path from 'node:path';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://www.betnex.tech',
+  trailingSlash: 'never',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

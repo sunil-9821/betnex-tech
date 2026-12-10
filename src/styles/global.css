@@ -1,18 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #d9e9f4; /* page background */
-  --color-surface: #eafcff; /* navbar, cards, inputs */
-  --color-soft: #e0f6ff; /* active / highlighted pill */
-  --color-ink: #0b1b2b; /* headings, strong text */
-  --color-muted: #5b6b7b; /* body / secondary text */
-  --color-accent: #6d8bff; /* buttons, links, wave, glow */
-  --color-line: #c5d6e4; /* borders, dividers */
+  /* Strict 8-color theme palette */
+  --color-bg: #edf1f7;      /* 1. Mineral slate page background */
+  --color-surface: #f9fbff; /* 2. Frosted card, navbar & modal surface */
+  --color-soft: #dfe7f4;    /* 3. Highlighted pill & subtle callout surface */
+  --color-ink: #0b1221;     /* 4. Deep obsidian typography & dark showcases */
+  --color-muted: #4e5d75;   /* 5. Slate secondary copy & metadata */
+  --color-accent: #4b3fff;  /* 6. Electric indigo-cobalt primary accent */
+  --color-signal: #0c9e87;  /* 7. Cyber jade-teal live telemetry highlight */
+  --color-line: #ccd6e6;    /* 8. Hairline borders & structural grid lines */
 
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  /* Unique editorial + technical font pairing */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --animate-wave: wave 16s linear infinite;
+  --animate-pulse-slow: pulse-slow 3.5s ease-in-out infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+
   @keyframes wave {
     0% {
       transform: translateX(0);
@@ -21,27 +29,247 @@
       transform: translateX(-50%);
     }
   }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
   }
+
   body {
     @apply bg-bg text-ink antialiased;
     font-family: var(--font-sans);
+    overflow-x: hidden;
   }
-  /* One serif accent word per headline */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* One signature Fraunces italic accent word per headline */
   em.accent {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
-    font-size: 1.1em;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+    font-size: 1.08em;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
     @apply text-accent;
   }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+}
+
+/* Editorial surface patterns & route animations */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, var(--color-line) 85%, transparent);
+  box-shadow:
+    0 18px 40px -18px color-mix(in oklab, var(--color-ink) 14%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--color-surface) 95%, transparent);
+}
+
+.iridescent-border {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 60%, var(--color-surface)),
+      var(--color-line),
+      color-mix(in oklab, var(--color-signal) 65%, var(--color-surface)),
+      var(--color-accent)
+    )
+    border-box;
+}
+
+/* Staggered scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Long-form editorial prose styling strictly built from theme tokens */
+.betnex-prose {
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.betnex-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  scroll-margin-top: 7rem;
+}
+
+.betnex-prose h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 7rem;
+}
+
+.betnex-prose p {
+  color: color-mix(in oklab, var(--color-ink) 86%, var(--color-muted));
+  margin-bottom: 1.25rem;
+}
+
+.betnex-prose ul,
+.betnex-prose ol {
+  margin: 1.1rem 0 1.5rem 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  color: color-mix(in oklab, var(--color-ink) 86%, var(--color-muted));
+}
+
+.betnex-prose ul {
+  list-style: disc;
+}
+
+.betnex-prose ol {
+  list-style: decimal;
+}
+
+.betnex-prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.betnex-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+.betnex-prose a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.betnex-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.35rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-soft);
+  border-radius: 0 1rem 1rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+/* Route transition keyframes for Astro ClientRouter */
+@keyframes betnex-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes betnex-route-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.996);
+  }
+}
+
+::view-transition-old(betnex-main) {
+  animation: betnex-route-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(betnex-main) {
+  animation: betnex-route-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

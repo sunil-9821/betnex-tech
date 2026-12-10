@@ -1,0 +1,85 @@
+---
+import { ArrowRight, GitBranch } from "lucide-astro";
+import Layout from "../layouts/Layout.astro";
+import InteractiveSetupExplorer from "../components/setup/InteractiveSetupExplorer.astro";
+import { buildBreadcrumbSchema, buildFaqSchema } from "../data/seo";
+
+const setupFaqs = [
+  {
+    question: "How fast can we go live on the Betnex Casino Aggregator API?",
+    answer:
+      "Once free sandbox keys (x-betnex-key) are issued and your single-wallet endpoints pass mock verification, production cutover typically takes 24 to 72 hours.",
+  },
+  {
+    question: "What is the timeline for a dedicated Turnkey casino deployment?",
+    answer:
+      "Dedicated Turnkey environments generally complete integration, cashier setup, and UAT sign-off in approximately 14 days.",
+  },
+  {
+    question: "Can Diamond Exchange and 40,000+ casino games run on one wallet?",
+    answer:
+      "Yes. Both Diamond Exchange back-and-lay cricket markets and the casino aggregator settle onto your single unified wallet ledger.",
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Setup Routes", url: "/setup" },
+  ]),
+  buildFaqSchema(setupFaqs),
+].filter(Boolean) as Record<string, unknown>[];
+---
+
+<Layout
+  title="Animated iGaming Setup Routes | Casino API, Exchange & Turnkey"
+  description="Interactive step-by-step architecture setup routes for integrating Betnex Casino API (24–72h), Diamond Exchange feeds, Turnkey platforms (14 days), and Telegram Mini Apps."
+  schemas={schemas}
+>
+  <section class="border-b border-line bg-surface pt-32 pb-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+            <GitBranch size={13} aria-hidden="true" />
+            Animated Architecture Blueprints
+          </p>
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+            Interactive <em class="accent">setup</em> routes.
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            Select a deployment track below to trace every milestone, webhook
+            signature, and payload contract from staging sandbox to live traffic.
+          </p>
+        </div>
+
+        <a
+          href="/contact"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-surface transition-colors hover:bg-accent"
+        >
+          <span>Request Free Sandbox Keys</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <InteractiveSetupExplorer />
+
+  <!-- Setup FAQs -->
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6" aria-labelledby="setup-faq-heading">
+    <h2 id="setup-faq-heading" class="font-display text-2xl font-semibold text-ink sm:text-3xl">
+      Integration &amp; Onboarding FAQ
+    </h2>
+    <div class="mt-6 space-y-3">
+      {setupFaqs.map((faq) => (
+        <details class="group rounded-2xl border border-line bg-surface p-5 open:border-accent/40 open:bg-soft/45">
+          <summary class="cursor-pointer font-display text-base font-semibold text-ink">
+            {faq.question}
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>

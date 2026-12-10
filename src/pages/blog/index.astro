@@ -1,0 +1,82 @@
+---
+import { Rss, ArrowRight } from "lucide-astro";
+import Layout from "../../layouts/Layout.astro";
+import BlogSection from "../../components/blogs/BlogSection.astro";
+import { articles } from "../../data/articles";
+import { categories } from "../../data/site";
+import { buildBreadcrumbSchema } from "../../data/seo";
+
+const breadcrumbs = buildBreadcrumbSchema([
+  { name: "Home", url: "/" },
+  { name: "Insights", url: "/blog" },
+]);
+---
+
+<Layout
+  title="All Insights & Technical Guides | Betnex Tech"
+  description="Browse all SEO-focused technical guides, Casino API walkthroughs, Diamond Exchange architecture analyses, and GGR unit economics dossiers from Betnex."
+  schemas={[breadcrumbs]}
+>
+  <section class="relative border-b border-line bg-surface pt-32 pb-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+            <span class="size-1.5 rounded-full bg-signal"></span>
+            Betnex Editorial Archive
+          </p>
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+            iGaming engineering &amp; <em class="accent">operator</em> insights.
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            Production playbooks covering Betnex&apos;s 40,000+ game aggregator,
+            single-wallet callbacks, Diamond Exchange cricket feeds, Turnkey
+            launches, and GGR unit economics.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href="/rss.xml"
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            <Rss size={14} aria-hidden="true" />
+            <span>RSS Feed</span>
+          </a>
+          <a
+            href="/setup"
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-accent"
+          >
+            <span>Setup Routes</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct Category Cluster Links -->
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {categories.map((cat) => (
+          <a
+            href={`/category/${cat.slug}`}
+            class="group rounded-2xl border border-line bg-bg/70 p-3.5 transition-all hover:border-accent/50 hover:bg-soft"
+          >
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+              <span class="text-accent">{cat.shortLabel}</span>
+              <span class="text-signal">{cat.metric}</span>
+            </div>
+            <p class="mt-1.5 font-display text-sm font-semibold text-ink group-hover:text-accent">
+              {cat.name}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BlogSection
+    articles={articles}
+    caption="Complete Library"
+    heading="Search & filter all guides"
+    showAllGrid={true}
+  />
+</Layout>

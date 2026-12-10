@@ -1,0 +1,161 @@
+---
+import type { DiagramVariant } from "../../data/articles";
+
+interface Props {
+  variant: DiagramVariant;
+  title: string;
+}
+
+const { variant, title } = Astro.props;
+
+const labels: Record<DiagramVariant, { badge: string; nodes: [string, string, string] }> = {
+  "single-wallet": {
+    badge: "REST · SEAMLESS SINGLE WALLET",
+    nodes: ["Operator Ledger", "Betnex Aggregator", "300+ Game Studios"],
+  },
+  "diamond-exchange": {
+    badge: "EXCHANGE · SHARED EXPOSURE",
+    nodes: ["Cricket Fancy / Match Odds", "Diamond Exchange Core", "Unified Player Balance"],
+  },
+  "turnkey-matrix": {
+    badge: "DEPLOY · DEDICATED CLUSTER",
+    nodes: ["Operator License & Domain", "Turnkey PAM + Cashier", "40,000+ Live Catalog"],
+  },
+  "aes-security": {
+    badge: "SECURITY · AES + IDEMPOTENCY",
+    nodes: ["x-betnex-key Auth", "AES Payload Decrypt", "Atomic Ledger Lock"],
+  },
+  "telegram-flow": {
+    badge: "MESSENGER · MINI-APP FLOW",
+    nodes: ["Telegram initData HMAC", "Portrait Crash & Slots", "Instant Shared Cashier"],
+  },
+  "ggr-economics": {
+    badge: "ECONOMICS · GGR MODEL",
+    nodes: ["13% Asia Tier", "Real-Time Round Logs", "16% Global Tier"],
+  },
+  "studio-mix": {
+    badge: "CATALOG · 40,000+ TITLES",
+    nodes: ["Evolution Live", "Pragmatic Play", "Spribe Aviator"],
+  },
+  "sportsbook-paths": {
+    badge: "SPORTS · DUAL PATHWAYS",
+    nodes: ["15+ Ready Iframes", "Unified Odds Wallet", "Raw Sports Data API"],
+  },
+  "seo-architecture": {
+    badge: "SEO · STATIC ISLAND SHELL",
+    nodes: ["Topic Cluster Hub", "JSON-LD Schema Graph", "Sub-Second Core Vitals"],
+  },
+  "sandbox-cutover": {
+    badge: "LAUNCH · 24–72H CUTOVER",
+    nodes: ["Free Sandbox Keys", "Rollback Certification", "Live Production Cutover"],
+  },
+};
+
+const meta = labels[variant];
+---
+
+<figure
+  class="my-8 overflow-hidden rounded-3xl border border-line bg-ink p-6 text-surface shadow-lg"
+  aria-label={`Architectural schematic for ${title}`}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface/10 pb-4">
+    <span class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-soft uppercase">
+      <span class="size-2 rounded-full bg-signal animate-pulse-slow"></span>
+      {meta.badge}
+    </span>
+    <span class="font-mono text-[11px] text-surface/60">betnex.tech / blueprint</span>
+  </div>
+
+  <div class="relative mt-6">
+    <svg
+      viewBox="0 0 760 150"
+      class="w-full overflow-visible"
+      role="img"
+      aria-label={`${meta.nodes[0]} connects through ${meta.nodes[1]} to ${meta.nodes[2]}`}
+    >
+      <defs>
+        <linearGradient id={`grad-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--color-accent)" />
+          <stop offset="100%" stop-color="var(--color-signal)" />
+        </linearGradient>
+      </defs>
+
+      <!-- Base connecting route -->
+      <path
+        d="M 125 75 C 210 75, 210 38, 290 75 C 370 112, 400 112, 470 75 C 550 38, 550 75, 635 75"
+        fill="none"
+        stroke="var(--color-muted)"
+        stroke-opacity="0.35"
+        stroke-width="2.5"
+        stroke-dasharray="4 7"
+      />
+
+      <!-- Animated signal flow -->
+      <path
+        d="M 125 75 C 210 75, 210 38, 290 75 C 370 112, 400 112, 470 75 C 550 38, 550 75, 635 75"
+        fill="none"
+        stroke={`url(#grad-${variant})`}
+        stroke-width="3"
+        stroke-linecap="round"
+        class="diagram-pulse"
+      />
+
+      {meta.nodes.map((node, idx) => {
+        const cx = idx === 0 ? 125 : idx === 1 ? 380 : 635;
+        return (
+          <g transform={`translate(${cx}, 75)`}>
+            <rect
+              x="-108"
+              y="-36"
+              width="216"
+              height="72"
+              rx="18"
+              fill="var(--color-ink)"
+              stroke={idx === 1 ? "var(--color-accent)" : "var(--color-signal)"}
+              stroke-opacity={idx === 1 ? "0.9" : "0.65"}
+              stroke-width="1.5"
+            />
+            <circle
+              cx="-80"
+              cy="0"
+              r="5"
+              fill={idx === 1 ? "var(--color-accent)" : "var(--color-signal)"}
+            />
+            <text
+              x="8"
+              y="4"
+              text-anchor="middle"
+              fill="var(--color-surface)"
+              font-size="13"
+              font-weight="600"
+              font-family="var(--font-display)"
+            >
+              {node}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .diagram-pulse {
+    stroke-dasharray: 85 480;
+    stroke-dashoffset: 565;
+    animation: diagram-flow 4.2s linear infinite;
+  }
+
+  @keyframes diagram-flow {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diagram-pulse {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+</style>

@@ -1,51 +1,246 @@
 ---
+import { Search, SlidersHorizontal, ArrowRight } from "lucide-astro";
 import BlogCard from "./BlogCard.astro";
 import MorePostCard from "./MorePostCard.astro";
-import { morePosts, type Article } from "../../data/articles";
+import type { Article } from "../../data/articles";
+import { categories } from "../../data/site";
 
 interface Props {
   articles: Article[];
   caption?: string;
   heading?: string;
+  showAllGrid?: boolean;
 }
 
 const {
   articles,
-  caption = "Caption",
-  heading = "Blog Articles",
+  caption = "Betnex Editorial Desk",
+  heading = "Engineering & Operator Intelligence",
+  showAllGrid = false,
 } = Astro.props;
+
+const featuredArticles = showAllGrid
+  ? articles.slice(0, 3)
+  : articles.filter((a) => a.featured).slice(0, 3);
+const secondaryArticles = showAllGrid
+  ? articles.slice(3)
+  : articles.filter((a) => !featuredArticles.some((f) => f.slug === a.slug));
 ---
 
 <section
-  class="bg-white px-4 py-12 sm:py-16 md:py-20 dark:bg-black"
+  id="latest"
+  data-blog-filter-root
+  class="relative bg-bg px-4 py-16 sm:px-6 sm:py-24"
   aria-labelledby="blog-heading"
 >
-  <div class="mx-auto max-w-7xl">
-    <header class="text-center">
-      <p class="mb-3 text-xs font-medium tracking-wider text-gray-600 uppercase sm:mb-4 dark:text-gray-400">
-        {caption}
-      </p>
-      <h2
-        id="blog-heading"
-        class="text-2xl tracking-tight text-gray-900 sm:text-3xl md:text-5xl dark:text-gray-100"
-      >
-        {heading}
-      </h2>
+  <div class="mx-auto max-w-6xl">
+    <!-- Section Header + Live Controls -->
+    <header class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+      <div class="max-w-2xl">
+        <p class="mb-2.5 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+          <span class="size-1.5 rounded-full bg-signal"></span>
+          {caption}
+        </p>
+        <h2
+          id="blog-heading"
+          class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl"
+        >
+          {heading}
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="relative flex items-center">
+          <Search
+            size={15}
+            class="pointer-events-none absolute left-3.5 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            data-blog-search
+            placeholder="Filter guides (e.g. GGR, AES, Cricket)..."
+            aria-label="Filter articles by keyword"
+            class="h-10 w-64 rounded-full border border-line bg-surface pl-9 pr-4 text-xs text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-72"
+          />
+        </label>
+
+        {!showAllGrid && (
+          <a
+            href="/blog"
+            class="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-xs font-semibold text-surface transition-colors hover:bg-accent"
+          >
+            <span>All {articles.length} Guides</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        )}
+      </div>
     </header>
-    <div class="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-3! md:gap-8!">
-      {articles.map((article, i) => (
-        <BlogCard article={article} priority={i < 3} />
-      ))}
-    </div>
-    <div class="mt-10 md:mt-14">
-      <h3 class="mb-4 text-sm font-medium tracking-wider text-neutral-400 uppercase dark:text-neutral-500">
-        More posts
-      </h3>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {morePosts.map((post) => (
-          <MorePostCard post={post} />
-        ))}
+
+    <!-- Category Pill Filter Bar -->
+    <div
+      class="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-line py-4"
+      role="region"
+      aria-label="Filter articles by topic"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-filter-cat="all"
+          class="filter-pill is-active rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all"
+        >
+          All Topics ({articles.length})
+        </button>
+        {categories.map((cat) => {
+          const count = articles.filter((a) => a.categorySlug === cat.slug).length;
+          return (
+            <button
+              type="button"
+              data-filter-cat={cat.slug}
+              class="filter-pill rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-all"
+            >
+              {cat.name} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="flex items-center gap-2 font-mono text-xs text-muted">
+        <SlidersHorizontal size={13} aria-hidden="true" />
+        <span data-visible-count>{articles.length}</span> shown
       </div>
     </div>
+
+    <!-- Primary Editorial Bento Grid -->
+    <div
+      class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
+      data-primary-grid
+    >
+      {featuredArticles.map((article, i) => (
+        <BlogCard article={article} featured={i === 0} priority={i < 2} />
+      ))}
+    </div>
+
+    <!-- Compact Technical Briefs Grid -->
+    {secondaryArticles.length > 0 && (
+      <div class="mt-12" data-secondary-wrap>
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-mono text-xs font-semibold tracking-[0.16em] text-muted uppercase">
+            Technical Playbooks &amp; Market Dossiers
+          </h3>
+          <a
+            href="/compare"
+            class="font-mono text-xs font-medium text-accent hover:underline"
+          >
+            Compare Architectures →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {secondaryArticles.map((post) => (
+            <MorePostCard post={post} />
+          ))}
+        </div>
+      </div>
+    )}
+
+    <p
+      data-filter-empty
+      class="mt-10 hidden rounded-3xl border border-line bg-surface p-10 text-center text-sm text-muted"
+    >
+      No articles match that topic and keyword filter.{" "}
+      <button
+        type="button"
+        data-filter-reset
+        class="font-semibold text-accent underline"
+      >
+        Reset filters
+      </button>
+    </p>
   </div>
 </section>
+
+<script>
+  function initBlogFilters() {
+    const root = document.querySelector<HTMLElement>("[data-blog-filter-root]");
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+
+    const pills = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-filter-cat]"));
+    const searchInput = root.querySelector<HTMLInputElement>("[data-blog-search]");
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-article-card]"));
+    const countEl = root.querySelector<HTMLElement>("[data-visible-count]");
+    const emptyEl = root.querySelector<HTMLElement>("[data-filter-empty]");
+    const secondaryWrap = root.querySelector<HTMLElement>("[data-secondary-wrap]");
+    const resetBtn = root.querySelector<HTMLButtonElement>("[data-filter-reset]");
+
+    let activeCat = new URLSearchParams(window.location.search).get("category") || "all";
+    let query = new URLSearchParams(window.location.search).get("q") || "";
+    if (searchInput && query) searchInput.value = query;
+
+    const applyFilter = () => {
+      const needle = query.trim().toLowerCase();
+      let visibleCount = 0;
+      let visibleSecondary = 0;
+
+      cards.forEach((card) => {
+        const catOk = activeCat === "all" || card.dataset.category === activeCat;
+        const kwOk = !needle || (card.dataset.keywords || "").includes(needle);
+        const show = catOk && kwOk;
+        card.classList.toggle("hidden", !show);
+        if (show) {
+          visibleCount++;
+          if (secondaryWrap?.contains(card)) visibleSecondary++;
+        }
+      });
+
+      pills.forEach((pill) => {
+        pill.classList.toggle("is-active", pill.dataset.filterCat === activeCat);
+      });
+
+      if (countEl) countEl.textContent = String(visibleCount);
+      emptyEl?.classList.toggle("hidden", visibleCount > 0);
+      secondaryWrap?.classList.toggle("hidden", visibleSecondary === 0);
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeCat = pill.dataset.filterCat || "all";
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener("input", () => {
+      query = searchInput.value;
+      applyFilter();
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeCat = "all";
+      query = "";
+      if (searchInput) searchInput.value = "";
+      applyFilter();
+    });
+
+    applyFilter();
+  }
+
+  document.addEventListener("astro:page-load", initBlogFilters);
+</script>
+
+<style>
+  .filter-pill {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+  .filter-pill:hover {
+    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line));
+    color: var(--color-ink);
+  }
+  .filter-pill.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+</style>
