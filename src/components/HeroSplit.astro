@@ -1,0 +1,20 @@
+---
+/* Words as separate spans (spaces stay real text between them).
+   A word in *asterisks* is set as the serif accent. */
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(" ").map((w) => {
+  const accent = w.length > 2 && w.startsWith("*") && w.endsWith("*");
+  return { text: accent ? w.slice(1, -1) : w, accent };
+});
+---
+
+{words.map((w, i) => (
+  <Fragment>
+    <span class:list={["air-w", w.accent && "accent"]} data-w>
+      {w.text}
+    </span>
+    {i < words.length - 1 ? " " : null}
+  </Fragment>
+))}

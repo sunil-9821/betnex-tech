@@ -1,0 +1,144 @@
+---
+import { Link2, MessageCircle, Camera, Briefcase } from "lucide-astro";
+
+const year = new Date().getFullYear();
+
+const quickLinks = [
+  { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore" },
+  { href: "/flights", label: "Flights" },
+  { href: "/weather", label: "Weather" },
+  { href: "/profile", label: "Profile" },
+];
+
+const socials = [
+  { href: "https://facebook.com", label: "Facebook", icon: Link2 },
+  { href: "https://x.com", label: "Twitter", icon: MessageCircle },
+  { href: "https://instagram.com", label: "Instagram", icon: Camera },
+  { href: "https://linkedin.com", label: "LinkedIn", icon: Briefcase },
+];
+
+const wavePath =
+  "M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z";
+const wavePath2 =
+  "M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z";
+---
+
+<footer class="relative mt-24 overflow-hidden bg-linear-to-b from-bg to-accent/10 pt-20">
+  <!-- Animated wave (decorative). Two tiles side by side => seamless loop -->
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-72"
+    aria-hidden="true"
+  >
+    <div class="flex h-full w-[200%] animate-wave motion-reduce:animate-none">
+      {[0, 1].map(() => (
+        <svg
+          class="h-full w-1/2 shrink-0"
+          viewBox="0 0 1800 500"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d={wavePath} fill="currentColor" class="text-accent/5" />
+          <path d={wavePath2} fill="currentColor" class="text-accent/10" />
+        </svg>
+      ))}
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-4 md:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <section aria-labelledby="footer-newsletter">
+        <h2 id="footer-newsletter" class="mb-4 text-2xl font-bold">
+          Stay Connected
+        </h2>
+        <form action="#" method="post" class="space-y-3">
+          <div class="space-y-1">
+            <label for="footer-email" class="text-sm font-medium">
+              Email
+            </label>
+            <input
+              id="footer-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Enter your email"
+              class="h-10 w-full rounded-md border border-line bg-surface/70 px-3 text-sm text-ink backdrop-blur-xs placeholder:text-muted"
+            />
+          </div>
+          <button
+            type="submit"
+            class="h-10 w-full rounded-md bg-accent px-4 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+          >
+            Subscribe
+          </button>
+        </form>
+      </section>
+
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links" class="mb-4 text-lg font-semibold">
+          Quick Links
+        </h2>
+        <ul class="space-y-2 text-sm text-muted">
+          {quickLinks.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="block transition-colors hover:text-accent"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section aria-labelledby="footer-contact">
+        <h2 id="footer-contact" class="mb-4 text-lg font-semibold">
+          Contact Us
+        </h2>
+        <address class="space-y-2 text-sm not-italic text-muted">
+          <p>123 Innovation Street</p>
+          <p>Tech City, TC 12345</p>
+          <p>
+            Phone:{" "}
+            <a href="tel:+11234567890" class="hover:text-accent">
+              (123) 456-7890
+            </a>
+          </p>
+          <p>
+            Email:{" "}
+            <a href="mailto:hello@betnex.co" class="hover:text-accent">
+              hello@betnex.co
+            </a>
+          </p>
+        </address>
+      </section>
+
+      <section aria-labelledby="footer-social">
+        <h2 id="footer-social" class="mb-4 text-lg font-semibold">
+          Follow Us
+        </h2>
+        <ul class="flex gap-3">
+          {socials.map(({ href, label, icon: Icon }) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer me"
+                class="flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent/15 hover:text-accent"
+              >
+                <Icon size={18} aria-hidden="true" />
+                <span class="sr-only">{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <div class="mt-12 border-t border-line py-8 text-center">
+      <p class="text-sm text-muted">© {year} Betnex. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

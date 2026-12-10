@@ -1,0 +1,18 @@
+---
+/* A label whose letters track in; screen readers get the plain text. */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<p class="air-label" data-l>
+  <span class="air-sr">{text}</span>
+  <span aria-hidden="true">
+    {[...text].map((c) => (
+      <span class="air-c" data-w>
+        {c === " " ? "\u00a0" : c}
+      </span>
+    ))}
+  </span>
+</p>

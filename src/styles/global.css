@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   THE ONLY 7 COLOR VARIABLES FOR THE WHOLE PROJECT
+   Use them as: bg-bg, bg-surface, bg-soft, text-ink, text-muted,
+   text-accent / bg-accent, border-line   (opacity works: bg-accent/10)
+------------------------------------------------------------------- */
+@theme {
+  --color-bg: #d9e9f4; /* page background */
+  --color-surface: #eafcff; /* navbar, cards, inputs */
+  --color-soft: #e0f6ff; /* active / highlighted pill */
+  --color-ink: #0b1b2b; /* headings, strong text */
+  --color-muted: #5b6b7b; /* body / secondary text */
+  --color-accent: #6d8bff; /* buttons, links, wave, glow */
+  --color-line: #c5d6e4; /* borders, dividers */
+
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --animate-wave: wave 16s linear infinite;
+  @keyframes wave {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+  /* One serif accent word per headline */
+  em.accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1em;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    @apply text-accent;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
