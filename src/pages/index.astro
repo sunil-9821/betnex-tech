@@ -1,10 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ScrollJourney from "../components/ScrollJourney.astro";
-import Hero from "../components/Hero.astro";
 import BlogSection from "../components/BlogSection.astro";
 import { articles } from "../data/articles";
-
 
 const posts = [
   {
@@ -85,7 +83,6 @@ const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
   </section>
 
   <ScrollJourney />
-	<Hero />
 
   <BlogSection articles={articles} />
 
