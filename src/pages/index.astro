@@ -1,9 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ScrollJourney from "../components/ScrollJourney.astro";
-import CabinToSkyFilmHero from "../components/CabinToSkyFilmHero.astro";
+import Hero from "../components/Hero.astro";
 import BlogSection from "../components/BlogSection.astro";
-import { articles } from '../data/articles'
+import { articles } from "../data/articles";
+
 
 const posts = [
   {
@@ -36,7 +37,7 @@ const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
   title="Betnex"
   description="Betnex is a tech blog with practical guides on web development, Astro, Tailwind CSS, TypeScript and SEO."
 >
-  <!-- <section
+  <section
     class="relative overflow-hidden px-4 pb-24 pt-20 text-center md:pt-28"
     aria-labelledby="hero-title"
   >
@@ -83,10 +84,10 @@ const topics = ["Astro", "Tailwind", "TypeScript", "SEO", "Performance"];
     </ul>
   </section>
 
-  <ScrollJourney /> -->
-	 <CabinToSkyFilmHero />
+  <ScrollJourney />
+	<Hero />
 
-	 <BlogSection articles={articles} />
+  <BlogSection articles={articles} />
 
   <!-- <section
     id="latest"

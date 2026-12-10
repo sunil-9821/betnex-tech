@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   THE ONLY 7 COLOR VARIABLES FOR THE WHOLE PROJECT
-   Use them as: bg-bg, bg-surface, bg-soft, text-ink, text-muted,
-   text-accent / bg-accent, border-line   (opacity works: bg-accent/10)
-------------------------------------------------------------------- */
 @theme {
   --color-bg: #d9e9f4; /* page background */
   --color-surface: #eafcff; /* navbar, cards, inputs */
