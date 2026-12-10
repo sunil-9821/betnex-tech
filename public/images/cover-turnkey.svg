@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg-tk" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="50%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#fafafa" />
+    </linearGradient>
+    <filter id="glow-tk" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-tk)" />
+
+  <!-- Isometric architectural platform -->
+  <g transform="translate(600, 370)">
+    <polygon points="0,-210 380,-10 0,190 -380,-10" fill="#09090b" stroke="#fe6e00" stroke-opacity="0.4" stroke-width="2" />
+    <polygon points="-380,-10 0,190 0,224 -380,24" fill="#18181b" />
+    <polygon points="380,-10 0,190 0,224 380,24" fill="#27272a" />
+
+    <!-- Glowing orange grid seams -->
+    <g stroke="#fe6e00" stroke-width="2.2" filter="url(#glow-tk)">
+      <line x1="-190" y1="-110" x2="190" y2="90" />
+      <line x1="190" y1="-110" x2="-190" y2="90" />
+    </g>
+
+    <!-- Snapped White Crystal Modules -->
+    <g transform="translate(-140, -30)">
+      <polygon points="0,-55 95,-5 0,45 -95,-5" fill="#ffffff" stroke="#e4e4e7" />
+      <polygon points="-95,-5 0,45 0,95 -95,45" fill="#fff7ed" />
+      <polygon points="95,-5 0,45 0,95 95,45" fill="#e4e4e7" />
+    </g>
+
+    <g transform="translate(140, -30)">
+      <polygon points="0,-55 95,-5 0,45 -95,-5" fill="#ffffff" stroke="#e4e4e7" />
+      <polygon points="-95,-5 0,45 0,95 -95,45" fill="#fff7ed" />
+      <polygon points="95,-5 0,45 0,95 95,45" fill="#e4e4e7" />
+    </g>
+
+    <g transform="translate(0, 50)">
+      <polygon points="0,-55 95,-5 0,45 -95,-5" fill="#fe6e00" />
+      <polygon points="-95,-5 0,45 0,95 -95,45" fill="#f05100" />
+      <polygon points="95,-5 0,45 0,95 95,45" fill="#c53c00" />
+    </g>
+
+    <!-- Floating top module snapping down -->
+    <g transform="translate(0, -165)">
+      <polygon points="0,-60 110,-5 0,50 -110,-5" fill="#ffffff" stroke="#fe6e00" stroke-width="2" />
+      <polygon points="-110,-5 0,50 0,105 -110,50" fill="#fff7ed" />
+      <polygon points="110,-5 0,50 0,105 110,50" fill="#e4e4e7" />
+      <circle cx="0" cy="-5" r="10" fill="#fe6e00" />
+    </g>
+  </g>
+</svg>

@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  /* Strict 8-color theme palette */
-  --color-bg: #edf1f7;      /* 1. Mineral slate page background */
-  --color-surface: #f9fbff; /* 2. Frosted card, navbar & modal surface */
-  --color-soft: #dfe7f4;    /* 3. Highlighted pill & subtle callout surface */
-  --color-ink: #0b1221;     /* 4. Deep obsidian typography & dark showcases */
-  --color-muted: #4e5d75;   /* 5. Slate secondary copy & metadata */
-  --color-accent: #4b3fff;  /* 6. Electric indigo-cobalt primary accent */
-  --color-signal: #0c9e87;  /* 7. Cyber jade-teal live telemetry highlight */
-  --color-line: #ccd6e6;    /* 8. Hairline borders & structural grid lines */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-soft: #fff7ed;
+  --color-ink: #09090b;
+  --color-muted: #52525c;
+  --color-accent: #fe6e00;
+  --color-signal: #f05100;
+  --color-line: #e4e4e7;
 
   /* Unique editorial + technical font pairing */
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -106,24 +105,24 @@
 .bg-blueprint-grid {
   background-image:
     linear-gradient(
-      color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+      color-mix(in oklab, var(--color-line) 65%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--color-line) 55%, transparent) 1px,
+      color-mix(in oklab, var(--color-line) 65%, transparent) 1px,
       transparent 1px
     );
   background-size: 48px 48px;
 }
 
 .glass-panel {
-  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  background: color-mix(in oklab, var(--color-surface) 90%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid color-mix(in oklab, var(--color-line) 85%, transparent);
   box-shadow:
-    0 18px 40px -18px color-mix(in oklab, var(--color-ink) 14%, transparent),
-    inset 0 1px 0 color-mix(in oklab, var(--color-surface) 95%, transparent);
+    0 18px 40px -18px color-mix(in oklab, var(--color-accent) 16%, transparent),
+    inset 0 1px 0 var(--color-surface);
 }
 
 .iridescent-border {
@@ -131,13 +130,13 @@
   background:
     linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--color-accent) 60%, var(--color-surface)),
-      var(--color-line),
-      color-mix(in oklab, var(--color-signal) 65%, var(--color-surface)),
-      var(--color-accent)
-    )
-    border-box;
+        135deg,
+        var(--color-accent),
+        var(--color-line),
+        var(--color-signal),
+        var(--color-accent)
+      )
+      border-box;
 }
 
 /* Staggered scroll reveal */
@@ -194,7 +193,7 @@
 }
 
 .betnex-prose p {
-  color: color-mix(in oklab, var(--color-ink) 86%, var(--color-muted));
+  color: color-mix(in oklab, var(--color-ink) 84%, var(--color-muted));
   margin-bottom: 1.25rem;
 }
 
@@ -203,7 +202,7 @@
   margin: 1.1rem 0 1.5rem 1.25rem;
   display: grid;
   gap: 0.55rem;
-  color: color-mix(in oklab, var(--color-ink) 86%, var(--color-muted));
+  color: color-mix(in oklab, var(--color-ink) 84%, var(--color-muted));
 }
 
 .betnex-prose ul {
@@ -220,10 +219,14 @@
 }
 
 .betnex-prose a {
-  color: var(--color-accent);
+  color: var(--color-signal);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--color-accent) 50%,
+    transparent
+  );
 }
 
 .betnex-prose a:hover {

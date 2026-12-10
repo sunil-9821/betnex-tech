@@ -394,16 +394,16 @@ function IsometricCubes({
   className,
   cellSize = 150,
   gap = 0.025,
-  topColor = "#fafaf9",
-  leftColor = "#e7e5e4",
-  rightColor = "#d6d3d1",
+  topColor,
+  leftColor,
+  rightColor,
   amplitude = 0.7,
   speed = 7,
   damping = 0.08,
   idleRipples = true,
   idleDelay = 1.5,
-  glowColor = "#a8a29e",
-  glow = 0.5,
+  glowColor,
+  glow = 0.75,
 }: IsometricCubesProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -413,18 +413,24 @@ function IsometricCubes({
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
+    const styles = getComputedStyle(document.documentElement);
+    const resolvedSurface = styles.getPropertyValue("--color-surface").trim() || "#ffffff";
+    const resolvedMuted = styles.getPropertyValue("--color-muted").trim() || "#52525c";
+    const resolvedInk = styles.getPropertyValue("--color-ink").trim() || "#09090b";
+    const resolvedAccent = styles.getPropertyValue("--color-accent").trim() || "#fe6e00";
+
     const { update, dispose } = createIsometricScene(canvasRef.current, containerRef.current, {
       cellSize,
       gap,
-      topColor,
-      leftColor,
-      rightColor,
+      topColor: topColor ?? resolvedSurface,
+      leftColor: leftColor ?? resolvedMuted,
+      rightColor: rightColor ?? resolvedInk,
       amplitude,
       speed,
       damping,
       idleRipples: idle,
       idleDelay,
-      glowColor,
+      glowColor: glowColor ?? resolvedAccent,
       glow,
     });
     updateRef.current = update;
@@ -442,8 +448,8 @@ function IsometricCubes({
     <div
       ref={containerRef}
       aria-hidden
-      className={cn("absolute inset-0 overflow-hidden", className)}
-      style={{ backgroundColor: topColor }}
+      className={cn("absolute inset-0 overflow-hidden bg-surface", className)}
+      style={topColor ? { backgroundColor: topColor } : undefined}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
@@ -893,13 +899,13 @@ function PerspectiveCubes({
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
     const styles = getComputedStyle(document.documentElement);
-    const resolvedInk = styles.getPropertyValue("--color-ink").trim() || "#0b1221";
-    const resolvedAccent = styles.getPropertyValue("--color-accent").trim() || "#4b3fff";
+    const resolvedInk = styles.getPropertyValue("--color-ink").trim() || "#09090b";
+    const resolvedAccent = styles.getPropertyValue("--color-accent").trim() || "#fe6e00";
     const resolvedBg = backgroundColor ?? resolvedInk;
     const resolvedWave = waveColor ?? resolvedAccent;
     const resolvedBase =
       baseColor ??
-      `#${new THREE.Color(resolvedInk).lerp(new THREE.Color("#ffffff"), 0.08).getHexString()}`;
+      `#${new THREE.Color(resolvedInk).lerp(new THREE.Color("#ffffff"), 0.12).getHexString()}`;
 
     const { update, dispose } = createPerspectiveScene(canvasRef.current, containerRef.current, {
       gridSize,

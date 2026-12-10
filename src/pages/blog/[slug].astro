@@ -48,12 +48,15 @@ const schemas = [
   ]),
   buildFaqSchema(article.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
+const ogArticleImage = article.coverImage.endsWith(".svg")
+  ? "/images/og-default.jpg"
+  : article.coverImage;
 ---
 
 <Layout
   title={article.seoTitle}
   description={article.description}
-  image={article.coverImage}
+  image={ogArticleImage}
   type="article"
   publishedTime={`${article.publishDate}T00:00:00Z`}
   modifiedTime={`${article.updatedDate}T00:00:00Z`}

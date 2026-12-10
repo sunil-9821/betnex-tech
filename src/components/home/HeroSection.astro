@@ -11,34 +11,36 @@ import { SITE, categories } from "../../data/site";
   <BackgroundCubesGrid
     client:only="react"
     variant="perspective"
+    glow={1.15}
+    amplitude={0.58}
     className="-z-10"
   />
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_50%_at_50%_42%,color-mix(in_oklab,var(--color-ink)_88%,transparent),transparent)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_48%_at_50%_44%,color-mix(in_oklab,var(--color-ink)_65%,transparent),transparent)]"
   ></div>
 
   <div class="relative z-10 mx-auto w-full max-w-6xl text-center">
-    <!-- Live Status Pill -->
+    <!-- Live Orange & Obsidian Status Pill -->
     <a
       href={SITE.parentDomain}
       target="_blank"
       rel="noopener noreferrer"
-      class="mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-surface/15 bg-surface/8 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-soft backdrop-blur-xs transition-colors hover:border-signal/60"
+      class="mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-surface/15 bg-surface/8 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-soft backdrop-blur-xs transition-all hover:border-accent"
     >
-      <span class="size-2 rounded-full bg-signal animate-pulse-slow"></span>
+      <span class="size-2 rounded-full bg-accent animate-pulse-slow"></span>
       <span>betnex.tech · Official Journal for betnex.co</span>
     </a>
 
-    <!-- Headline with single Fraunces italic accent word -->
+    <!-- Headline with Fraunces italic accent word in Betnex Orange -->
     <h1
       id="hero-title"
       class="mx-auto max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-surface sm:text-6xl md:text-7xl"
     >
-      iGaming infrastructure, engineered to <em class="accent text-signal!">scale.</em>
+      iGaming infrastructure, engineered to <em class="accent">scale.</em>
     </h1>
 
-    <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-soft/80 sm:text-lg">
+    <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-surface/75 sm:text-lg">
       Deep engineering guides, single-wallet security patterns, Diamond Exchange
       blueprints, and GGR economics for operators building on{" "}
       <strong class="font-semibold text-surface">Betnex</strong>.
@@ -48,17 +50,17 @@ import { SITE, categories } from "../../data/site";
     <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
       <a
         href="/blog"
-        class="inline-flex items-center gap-2 rounded-full bg-surface px-7 py-3.5 text-sm font-semibold text-ink shadow-lg transition-all hover:bg-soft"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-surface shadow-[0_14px_30px_-10px_color-mix(in_oklab,var(--color-accent)_65%,transparent)] transition-all hover:bg-signal"
       >
-        <Sparkles size={16} class="text-accent" aria-hidden="true" />
+        <Sparkles size={16} aria-hidden="true" />
         <span>Explore Engineering Blog</span>
         <ArrowRight size={15} aria-hidden="true" />
       </a>
       <a
         href="/setup"
-        class="inline-flex items-center gap-2 rounded-full border border-surface/25 bg-surface/5 px-7 py-3.5 text-sm font-semibold text-surface backdrop-blur-xs transition-all hover:border-signal hover:bg-surface/10"
+        class="inline-flex items-center gap-2 rounded-full border border-surface/25 bg-surface/8 px-7 py-3.5 text-sm font-semibold text-surface backdrop-blur-xs transition-all hover:border-accent hover:bg-surface/14"
       >
-        <GitBranch size={16} class="text-signal" aria-hidden="true" />
+        <GitBranch size={16} class="text-accent" aria-hidden="true" />
         <span>Animated Setup Routes</span>
       </a>
     </div>
@@ -72,10 +74,10 @@ import { SITE, categories } from "../../data/site";
         <li>
           <a
             href={`/category/${cat.slug}`}
-            class="inline-flex items-center gap-2 rounded-full border border-surface/15 bg-surface/8 px-3.5 py-1.5 font-mono text-xs text-soft/90 backdrop-blur-xs transition-all hover:border-accent hover:bg-accent/25 hover:text-surface"
+            class="inline-flex items-center gap-2 rounded-full border border-surface/15 bg-surface/8 px-3.5 py-1.5 font-mono text-xs text-surface/90 backdrop-blur-xs transition-all hover:border-accent hover:bg-accent/20"
           >
             <span>{cat.name}</span>
-            <span class="text-signal">{cat.metric}</span>
+            <span class="font-semibold text-accent">{cat.metric}</span>
           </a>
         </li>
       ))}
@@ -87,14 +89,14 @@ import { SITE, categories } from "../../data/site";
       aria-label="Betnex verified infrastructure benchmarks"
     >
       {SITE.stats.map((stat) => (
-        <div class="rounded-2xl border border-surface/12 bg-surface/6 p-4 text-left backdrop-blur-sm">
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-soft/70">
+        <div class="rounded-2xl border border-surface/12 bg-surface/8 p-4 text-left backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5 hover:border-accent/60">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-surface/65">
             {stat.label}
           </dt>
-          <dd class="mt-1 font-display text-2xl font-bold tracking-tight text-surface sm:text-3xl">
+          <dd class="mt-1 font-display text-2xl font-bold tracking-tight text-accent sm:text-3xl">
             {stat.value}
           </dd>
-          <dd class="mt-0.5 text-xs text-soft/65">{stat.note}</dd>
+          <dd class="mt-0.5 text-xs text-surface/70">{stat.note}</dd>
         </div>
       ))}
     </dl>
